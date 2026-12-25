@@ -1,1498 +1,181 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Bible Study Builder</title>
-
-  <!-- iPhone App Mode -->
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Bible Study">
-  <meta name="theme-color" content="#111111">
-  <link rel="apple-touch-icon" href="Icon-180.PNG">
-
-  <style>
-    :root { --pad: 14px; --radius: 12px; --border:#e6e6ee; --bg:#f6f7fb; --card:#fff; }
-    body { font-family: -apple-system, system-ui, Segoe UI, Roboto, Arial, sans-serif; margin: 0; background: var(--bg); color: #111; }
-    header { position: sticky; top: 0; background: var(--card); border-bottom: 1px solid var(--border); padding: var(--pad); z-index: 10; }
-    header h1 { font-size: 18px; margin: 0 0 10px 0; }
-    nav { display: flex; flex-wrap: wrap; gap: 8px; }
-    button, input, textarea, select { font-size: 16px; }
-    button { border: 1px solid #d9d9e6; background: #fff; padding: 10px 12px; border-radius: var(--radius); }
-    button.primary { background: #111; color: #fff; border-color: #111; }
-    button.ghost { background: transparent; }
-    button.danger { border-color: #ffb8b8; background: #fff5f5; }
-    main { padding: var(--pad); max-width: 980px; margin: 0 auto; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--pad); margin: 12px 0; }
-    .row { display: grid; gap: 10px; }
-    .row.two { grid-template-columns: 1fr 1fr; }
-    .row.three { grid-template-columns: 1fr 1fr 1fr; }
-    .label { font-size: 12px; color: #555; margin-bottom: 4px; }
-    input, textarea, select {
-      width: 100%; box-sizing: border-box; padding: 10px 12px;
-      border: 1px solid #d9d9e6; border-radius: var(--radius); background: #fff;
-    }
-    textarea { min-height: 90px; resize: vertical; }
-    textarea.noteEditor {
-  min-height: 90px;
-  transition: min-height 0.15s ease;
-}
-
-textarea.noteEditor:focus {
-  min-height: 220px;
-}
-    .muted { color: #666; font-size: 13px; }
-    .divider { height: 1px; background: #ececf5; margin: 12px 0; }
-    .list { display: flex; flex-direction: column; gap: 10px; }
-    .item { border: 1px solid #ececf5; border-radius: var(--radius); padding: 12px; background: #fff; }
-    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pill { display: inline-block; padding: 4px 8px; border-radius: 999px; border: 1px solid #e6e6ee; font-size: 12px; margin: 2px; background: #fafafe; color: #444; }
-    .stickyBar { display:flex; justify-content:space-between; gap:10px; align-items:center; }
-    .titleBig { font-size: 20px; font-weight: 800; margin: 6px 0 0 0; }
-    .active { background:#111; color:#fff; border-color:#111; }
-    details { border: 1px solid #ececf5; border-radius: var(--radius); padding: 10px 12px; background: #fff; }
-    details > summary { cursor: pointer; font-weight: 700; }
-    .k { font-weight: 700; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 13px; }
-    .toast {
-      position: fixed; left: 14px; right: 14px; bottom: 16px;
-      background: #111; color: #fff; border-radius: 12px;
-      padding: 12px 12px; display: none; z-index: 99;
-    }
-    .toastRow { display:flex; justify-content:space-between; gap:10px; align-items:center; }
-    .toast button { background:#fff; color:#111; border-color:#fff; }
-    .searchHit { background: #fff8c5; padding: 0 2px; border-radius: 4px; }
-    .small { font-size: 12px; }
-
-    /* === Watermark === */
-    .watermark {
-      position: fixed;
-      top: 88%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.22;
-      animation: watermarkBreath 10s ease-in-out infinite;
-    }
-
-    .watermark img {
-      width: 1000px;
-      max-width: 95vw;
-      filter: contrast(1.6) saturate(1.4);
-    }
-
-    @keyframes watermarkBreath {
-      0%   { opacity: 0.20; transform: translate(-50%, -50%) scale(1); }
-      50%  { opacity: 0.28; transform: translate(-50%, -50%) scale(1.015); }
-      100% { opacity: 0.20; transform: translate(-50%, -50%) scale(1); }
-    }
-
-    main, header { position: relative; z-index: 1; }
-
-    /* Tappable cards (no visible button) */
-    .tapCard {
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-
-    .tapCard:active { transform: scale(0.99); }
-
-    .tapCard:focus {
-  outline: 2px solid #111;
-  outline-offset: 2px;
-}
-
-.verseText {
-  font-size: 17px;
-  line-height: 1.6;
-  font-weight: 500;
-  color: #111;
-  margin-top: 10px;
-}
-
-.verseTranslation {
-  font-size: 12px;
-  color: #777;
-  margin-top: 2px;
-}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Bible Study">
+<meta name="theme-color" content="#f6f5f0">
+<link rel="apple-touch-icon" href="Icon-180.PNG">
+<title>Bible Study Builder</title>
+<style>
+:root{color-scheme:light;--bg:#f6f5f0;--surface:#fffefa;--soft:#eceee7;--ink:#182720;--muted:#59675e;--line:#dce1d8;--accent:#245c49;--on:#fff;--gold:#986b24;--danger:#a72c35;--shadow:0 8px 24px #20362609;--radius:16px;--base:16px}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101813;--surface:#1b2820;--soft:#26362b;--ink:#edf2e7;--muted:#b0c0b1;--line:#3b4a3f;--accent:#94cfad;--on:#153025;--gold:#f1c77b;--danger:#ff9ca4;--shadow:none}
+*{box-sizing:border-box}html{scroll-padding-top:86px}body{margin:0;background:var(--bg);color:var(--ink);font:var(--base)/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:8px 13px;font-weight:650}button:active{opacity:.7}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}button.primary{background:var(--accent);border-color:var(--accent);color:var(--on)}button.quiet{border-color:transparent;background:transparent;color:var(--accent)}button.danger{color:var(--danger)}button:disabled{opacity:.45;cursor:default}input,select,textarea{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--surface);outline-offset:2px;font-size:max(16px,var(--base))}textarea{min-height:110px;resize:vertical}label{display:block;font-size:.82rem;color:var(--muted);font-weight:650;margin:0 0 5px}h1,h2,h3,p{margin:0}h1{font-size:1.65rem;line-height:1.15;letter-spacing:-.04em}h2{font-size:1.2rem;letter-spacing:-.025em}h3{font-size:1.02rem}small,.muted{color:var(--muted);font-size:.84rem}.reading{font-size:var(--base);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}.scripture{font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--base) + 3px);line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}.translation{font-size:.75rem;color:var(--muted);margin-top:6px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 18px 10px}.header-inner{max-width:820px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:780;letter-spacing:-.025em}.mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--accent);color:var(--on);font-family:Georgia,serif;font-size:19px}.header-tools{display:flex;gap:6px;align-items:center}.header-tools button{min-width:44px;padding:7px 10px}.header-tools .theme{font-size:18px}
+main{max-width:850px;margin:auto;padding:22px 16px calc(98px + env(safe-area-inset-bottom));display:grid;gap:16px}section,article,div{min-width:0}.section-title,.between{display:flex;align-items:center;justify-content:space-between;gap:10px}.section-title{margin:6px 0 0}.stack{display:grid;gap:12px}.tight{display:grid;gap:7px}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row>*{min-width:0}.grow{flex:1}.card{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:16px;box-shadow:var(--shadow);display:grid;gap:12px}.hero{background:var(--accent);color:var(--on);padding:22px;border:0;box-shadow:none;gap:12px}.hero p{color:var(--on);opacity:.88}.hero button{background:var(--on);color:var(--accent);border:0}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat{text-align:left;padding:12px 9px;min-height:82px;display:grid;gap:4px}.stat strong{font-size:1.6rem;line-height:1}.stat span{font-size:.75rem;font-weight:550;color:var(--muted)}.card-list{display:grid;gap:9px}.list-item{display:grid;gap:9px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px}.list-item .open{background:transparent;border:0;text-align:left;padding:0;display:grid;gap:4px;min-height:44px;width:100%;font-weight:inherit;overflow-wrap:anywhere}.list-item .title{font-weight:750;font-size:1.02rem}.arrow{color:var(--muted);font-size:1.3rem}.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}.chips button{white-space:nowrap;border-radius:999px;font-size:.85rem;padding:7px 13px;min-height:39px}.chips button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}.tag{display:inline-block;background:var(--soft);border-radius:6px;padding:3px 8px;font-size:.75rem;color:var(--muted);max-width:100%;overflow-wrap:anywhere}.tags{display:flex;gap:5px;flex-wrap:wrap}.empty{padding:24px 14px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}.snippet{white-space:pre-wrap;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}mark{background:#fce5a7;color:#283221;border-radius:2px}.star{color:var(--gold);font-size:1.25rem;min-width:44px;padding:5px 10px}.small-button{font-size:.82rem;min-height:40px;padding:7px 10px}.divider{border-top:1px solid var(--line);margin:2px 0}.back{justify-self:start;padding-left:0!important}.hint{font-size:.83rem;color:var(--muted);overflow-wrap:anywhere}.notice{padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--soft);font-size:.85rem;overflow-wrap:anywhere}.danger-text{color:var(--danger)}.form-grid{display:grid;gap:12px}.field{display:grid;gap:4px}.bottom-nav{position:fixed;bottom:0;left:0;width:100%;z-index:8;background:var(--surface);border-top:1px solid var(--line);padding:7px 8px calc(7px + env(safe-area-inset-bottom))}.nav-inner{max-width:850px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.nav-inner button{font-size:11px;letter-spacing:0;text-align:center;border:0;background:transparent;color:var(--muted);display:grid;justify-items:center;gap:2px;padding:5px 4px;border-radius:11px;min-height:54px}.nav-inner .nav-icon{font-size:20px;line-height:1.2;font-weight:500}.nav-inner button[aria-current=page]{color:var(--accent);background:var(--soft);font-weight:800}.toast{position:fixed;left:16px;right:16px;bottom:calc(86px + env(safe-area-inset-bottom));max-width:650px;margin:auto;z-index:50;background:var(--ink);color:var(--surface);border-radius:13px;padding:13px 16px;box-shadow:0 4px 22px #0003;display:none}.toast.visible{display:block}.modal-bg{position:fixed;inset:0;z-index:30;background:#0008;display:none;align-items:flex-end;justify-content:center}.modal-bg.open{display:flex}.modal{background:var(--surface);border-radius:20px 20px 0 0;width:min(100%,650px);max-height:90vh;max-height:90dvh;overflow:auto;padding:18px 18px calc(20px + env(safe-area-inset-bottom));display:grid;gap:12px}.modal textarea{min-height:150px}.modal-title{font-size:1.2rem;font-weight:750}.modal-bg.open~nav{pointer-events:none}.chapter{display:grid;gap:12px}.verse-line{font:calc(var(--base) + 2px)/1.7 Georgia,serif;overflow-wrap:anywhere}.verse-num{font:700 .72rem/1 -apple-system,sans-serif;color:var(--accent);vertical-align:super;padding-right:4px}.focus-card{outline:2px solid var(--accent);outline-offset:2px}.backup-json{min-height:125px;font:13px/1.5 ui-monospace,monospace}.screen-reader{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}body.modal-open{overflow:hidden}button.block{width:100%}
+@media(min-width:680px){main{padding:30px 24px 100px}.form-grid.two{grid-template-columns:1fr 1fr}.modal-bg{align-items:center}.modal{border-radius:20px}.card-list.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
-
 <body>
-  <div class="watermark">
-    <img src="yahweh-hebrew.png" alt="Yahweh">
-  </div>
-
-  <header>
-    <h1>
-      Bible Study Builder
-      <div id="appVer" class="muted small"></div>
-    </h1>
-    <nav>
-      <button class="primary" id="navHome">Home</button>
-      <button id="navTopics">Topics</button>
-      <button id="navSearch">Search</button>
-      <button id="navBackup">Backup</button>
-    </nav>
-  </header>
-
-  <main>
-    <section id="viewHome" class="card"></section>
-    <section id="viewTopics" class="card" style="display:none;"></section>
-    <section id="viewTopicOverview" class="card" style="display:none;"></section>
-    <section id="viewSearch" class="card" style="display:none;"></section>
-    <section id="viewBackup" class="card" style="display:none;"></section>
-  </main>
-
-  <div id="toast" class="toast">
-    <div class="toastRow">
-      <div id="toastMsg">Saved</div>
-      <div class="actions" id="toastActions"></div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      "use strict";
-
-      const APP_VERSION = "2026-03-04_01";
-      console.log("Bible Study Builder version:", APP_VERSION);
-
-      document.addEventListener("DOMContentLoaded", () => {
-        const v = document.getElementById("appVer");
-        if (v) v.textContent = "v" + APP_VERSION;
-      });
-
-      const STORAGE_KEY = "bible_study_builder_v1_clean";
-
-      // Starter data used ONLY when a device has no saved data yet.
-      // Replace the JSON below with YOUR exported backup when ready.
-      const SEED_DATA = { version: 1, topics: [], verses: [], objections: [] };
-
-      const state = {
-        data: null,
-        currentTopicId: null,
-        currentFocusObjectionId: null,
-        currentFocusVerseId: null,
-        verseTagFilter: "ALL",
-        undo: null,
-        toastTimer: null
-      };
-
-      const _debounceTimers = {};
-      function debounce(key, ms, fn) {
-        clearTimeout(_debounceTimers[key]);
-        _debounceTimers[key] = setTimeout(fn, ms);
-      }
-      function autoGrowTextarea(el) {
-  el.style.height = "auto";
-  el.style.height = el.scrollHeight + "px";
+<header><div class="header-inner"><div class="brand"><span class="mark" aria-hidden="true">✦</span><span>Bible Study</span></div><div class="header-tools"><button id="fontBtn" aria-label="Change reading text size">Aa</button><button id="themeBtn" class="theme" aria-label="Toggle light and dark mode">☾</button></div></div></header>
+<main id="app" aria-live="off"></main>
+<nav class="bottom-nav" aria-label="Main navigation"><div class="nav-inner" id="nav">
+<button data-nav="home"><span class="nav-icon" aria-hidden="true">⌂</span>Home</button>
+<button data-nav="topics"><span class="nav-icon" aria-hidden="true">▤</span>Topics</button>
+<button data-nav="search"><span class="nav-icon" aria-hidden="true">⌕</span>Search</button>
+<button data-nav="bible"><span class="nav-icon" aria-hidden="true">▥</span>Bible</button>
+<button data-nav="more"><span class="nav-icon" aria-hidden="true">•••</span>More</button>
+</div></nav>
+<div id="toast" class="toast" role="status"></div>
+<div id="modalBg" class="modal-bg"><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div></div>
+<script>
+(function(){
+'use strict';
+const VERSION='2.0.0', KEY='bible_study_builder_v1_clean', RECOVERY=KEY+'_recovery_v2', PREF=KEY+'_prefs_v2', CACHE=KEY+'_web_cache_v2';
+const app=document.getElementById('app'), modal=document.getElementById('modal'), modalBg=document.getElementById('modalBg');
+const books=['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles','Ezra','Nehemiah','Esther','Job','Psalms','Proverbs','Ecclesiastes','Song of Solomon','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi','Matthew','Mark','Luke','John','Acts','Romans','1 Corinthians','2 Corinthians','Galatians','Ephesians','Philippians','Colossians','1 Thessalonians','2 Thessalonians','1 Timothy','2 Timothy','Titus','Philemon','Hebrews','James','1 Peter','2 Peter','1 John','2 John','3 John','Jude','Revelation'];
+const chapters=[50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4,28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22];
+const aliases=new Map();
+books.forEach((b,i)=>{aliases.set(b.toLowerCase(),i);const a=b.toLowerCase().replace(/^(\d )?([a-z]{3}).*$/,'$1$2');if(!aliases.has(a))aliases.set(a,i)});
+Object.entries({'psalm':'Psalms','ps':'Psalms','song of songs':'Song of Solomon','sos':'Song of Solomon','song':'Song of Solomon','matt':'Matthew','mt':'Matthew','mk':'Mark','lk':'Luke','jn':'John','jhn':'John','rom':'Romans','rev':'Revelation','1 thess':'1 Thessalonians','2 thess':'2 Thessalonians','1 pet':'1 Peter','2 pet':'2 Peter','1 jn':'1 John','2 jn':'2 John','3 jn':'3 John','1 kgs':'1 Kings','2 kgs':'2 Kings'}).forEach(([a,b])=>aliases.set(a,books.indexOf(b)));
+const now=()=>new Date().toISOString(), uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2);
+const str=x=>typeof x==='string'?x:'';
+const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean=x=>str(x).trim();
+const tags=x=>Array.isArray(x)?x.filter(t=>typeof t==='string'):str(x).split(',').map(t=>t.trim()).filter(Boolean);
+const parse=x=>{try{return JSON.parse(x)}catch(_){return null}};
+const empty=()=>({version:1,topics:[],verses:[],objections:[],trash:[]});
+let storageError='', corrupt=false;
+function read(k){try{return localStorage.getItem(k)}catch(e){storageError='This browser does not allow local storage. Export your work before closing.';return null}}
+function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function valid(d){
+ if(!d||typeof d!=='object'||!['topics','verses','objections'].every(k=>Array.isArray(d[k])))return false;
+ const ids=new Set();for(const t of d.topics){if(!t||typeof t.id!=='string'||!t.id||ids.has(t.id)||typeof t.title!=='string')return false;ids.add(t.id)}
+ for(const k of ['verses','objections']){const seen=new Set();for(const x of d[k]){if(!x||typeof x.id!=='string'||!x.id||seen.has(x.id)||!ids.has(x.topicId)||typeof x.reference!=='string')return false;seen.add(x.id)}}
+ if(d.trash!==undefined&&(!Array.isArray(d.trash)||!d.trash.every(t=>t&&typeof t==='object'&&typeof t.id==='string'&&['topic','verse','objection'].includes(t.kind)&&t.item&&typeof t.item==='object'&&typeof t.item.id==='string')))return false;
+ return true;
 }
-
-      // Bible book order (Genesis -> Revelation)
-      const BOOK_ORDER = [
-        "genesis","exodus","leviticus","numbers","deuteronomy",
-        "joshua","judges","ruth","1 samuel","2 samuel","1 kings","2 kings",
-        "1 chronicles","2 chronicles","ezra","nehemiah","esther","job","psalms",
-        "proverbs","ecclesiastes","song of solomon","isaiah","jeremiah","lamentations",
-        "ezekiel","daniel","hosea","joel","amos","obadiah","jonah","micah","nahum",
-        "habakkuk","zephaniah","haggai","zechariah","malachi",
-        "matthew","mark","luke","john","acts","romans","1 corinthians","2 corinthians",
-        "galatians","ephesians","philippians","colossians","1 thessalonians","2 thessalonians",
-        "1 timothy","2 timothy","titus","philemon","hebrews","james","1 peter","2 peter",
-        "1 john","2 john","3 john","jude","revelation"
-      ];
-
-      const BOOK_INDEX = (() => {
-        const m = {};
-        BOOK_ORDER.forEach((b, i) => { m[b] = i; });
-
-        const add = (key, full) => { m[key] = m[full]; };
-
-        add("psalm", "psalms");
-        add("ps", "psalms");
-
-        add("song of songs", "song of solomon");
-        add("song", "song of solomon");
-        add("sos", "song of solomon");
-
-        add("1 sam", "1 samuel"); add("2 sam", "2 samuel");
-        add("1 ki", "1 kings"); add("2 ki", "2 kings");
-        add("1 kgs", "1 kings"); add("2 kgs", "2 kings");
-        add("1 chr", "1 chronicles"); add("2 chr", "2 chronicles");
-
-        add("matt", "matthew");
-        add("mk", "mark");
-        add("lk", "luke");
-        add("jn", "john");
-        add("rev", "revelation");
-        add("rom", "romans");
-
-        add("1 cor", "1 corinthians"); add("2 cor", "2 corinthians");
-        add("1 corinth", "1 corinthians"); add("2 corinth", "2 corinthians");
-
-        add("1 thess", "1 thessalonians"); add("2 thess", "2 thessalonians");
-        add("1 tim", "1 timothy"); add("2 tim", "2 timothy");
-        add("1 pet", "1 peter"); add("2 pet", "2 peter");
-        add("1 jn", "1 john"); add("2 jn", "2 john"); add("3 jn", "3 john");
-
-        return m;
-      })();
-
-      function normalizeBookName(s) {
-        return String(s || "")
-          .toLowerCase()
-          .replaceAll(".", "")
-          .replace(/\s+/g, " ")
-          .trim();
-      }
-
-      function parseReference(ref) {
-        const raw = String(ref || "").trim();
-        if (!raw) return { bookIdx: 999, chapter: 0, verse: 0, raw };
-
-        const lastSpace = raw.lastIndexOf(" ");
-        if (lastSpace === -1) {
-          const bookKey = normalizeBookName(raw);
-          const bookIdx = (BOOK_INDEX[bookKey] ?? 999);
-          return { bookIdx, chapter: 0, verse: 0, raw };
-        }
-
-        const bookPart = raw.slice(0, lastSpace).trim();
-        const cvPart = raw.slice(lastSpace + 1).trim();
-
-        const m = cvPart.match(/^(\d+)(?::(\d+))?/);
-        if (!m) {
-          const bookKey = normalizeBookName(raw);
-          const bookIdx = (BOOK_INDEX[bookKey] ?? 999);
-          return { bookIdx, chapter: 0, verse: 0, raw };
-        }
-
-        const chapter = parseInt(m[1], 10);
-        const verse = m[2] ? parseInt(m[2], 10) : 0;
-
-        const bookKey = normalizeBookName(bookPart);
-        const bookIdx = (BOOK_INDEX[bookKey] ?? 999);
-
-        return { bookIdx, chapter, verse, raw };
-      }
-
-      function bibleRefCompare(aRef, bRef) {
-        const a = parseReference(aRef);
-        const b = parseReference(bRef);
-
-        if (a.bookIdx !== b.bookIdx) return a.bookIdx - b.bookIdx;
-        if (a.chapter !== b.chapter) return a.chapter - b.chapter;
-        if (a.verse !== b.verse) return a.verse - b.verse;
-        return a.raw.localeCompare(b.raw);
-      }
-
-      function uid() {
-        return Date.now().toString(16) + Math.random().toString(16).slice(2);
-      }
-
-      function nowISO() { return new Date().toISOString(); }
-
-      function bibleApiUrl(ref) {
-        const safe = encodeURIComponent(String(ref || "").trim());
-        return `https://bible-api.com/${safe}?translation=web`;
-      }
-
-      async function fetchVerseText(ref) {
-        const url = bibleApiUrl(ref);
-        const res = await fetch(url);
-        if (!res.ok) throw new Error("Fetch failed");
-        const data = await res.json();
-        const text = (data.text || "").trim();
-        const translation = (data.translation_name || "WEB").trim();
-        return { text, translation };
-      }
-
-      function esc(s) {
-        return String(s ?? "")
-          .replaceAll("&", "&amp;")
-          .replaceAll("<", "&lt;")
-          .replaceAll(">", "&gt;")
-          .replaceAll('"', "&quot;")
-          .replaceAll("'", "&#039;");
-      }
-
-      function parseJSON(text) {
-        try { return JSON.parse(text); } catch { return null; }
-      }
-
-      function defaultData() {
-        return { version: 1, topics: [], verses: [], objections: [] };
-      }
-
-      function load() {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          if (SEED_DATA && Array.isArray(SEED_DATA.topics) && Array.isArray(SEED_DATA.verses) && Array.isArray(SEED_DATA.objections)) {
-            return SEED_DATA;
-          }
-          return defaultData();
-        }
-
-        const parsed = parseJSON(raw);
-        if (!parsed || !Array.isArray(parsed.topics) || !Array.isArray(parsed.verses) || !Array.isArray(parsed.objections)) {
-          return defaultData();
-        }
-        return parsed;
-      }
-
-      function save() {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
-      }
-
-      function show(viewId) {
-        for (const id of ["viewHome", "viewTopics", "viewTopicOverview", "viewSearch", "viewBackup"]) {
-          document.getElementById(id).style.display = (id === viewId) ? "block" : "none";
-        }
-        setActiveNav(viewId);
-      }
-
-      function setActiveNav(viewId) {
-        const map = {
-          viewHome: "navHome",
-          viewTopics: "navTopics",
-          viewTopicOverview: "navTopics",
-          viewSearch: "navSearch",
-          viewBackup: "navBackup"
-        };
-        for (const btnId of ["navHome","navTopics","navSearch","navBackup"]) {
-          const b = document.getElementById(btnId);
-          b.classList.remove("active");
-          if (map[viewId] === btnId) b.classList.add("active");
-          if (btnId === "navHome") b.classList.add("primary");
-        }
-      }
-
-      function showToast(message, actions) {
-        const toast = document.getElementById("toast");
-        const msg = document.getElementById("toastMsg");
-        const act = document.getElementById("toastActions");
-
-        msg.textContent = message;
-        act.innerHTML = "";
-
-        if (Array.isArray(actions)) {
-          for (const a of actions) {
-            const btn = document.createElement("button");
-            btn.textContent = a.label;
-            btn.onclick = a.onClick;
-            act.appendChild(btn);
-          }
-        }
-
-        toast.style.display = "block";
-        clearTimeout(state.toastTimer);
-        state.toastTimer = setTimeout(() => {
-          toast.style.display = "none";
-        }, 3500);
-      }
-
-      // FIX: copyText is inside the IIFE so it can call showToast safely.
-      async function copyText(text) {
-        const t = String(text || "").trim();
-        if (!t) { showToast("Nothing to copy."); return false; }
-
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(t);
-          } else {
-            const ta = document.createElement("textarea");
-            ta.value = t;
-            ta.setAttribute("readonly", "");
-            ta.style.position = "fixed";
-            ta.style.left = "-9999px";
-            ta.style.top = "0";
-            document.body.appendChild(ta);
-            ta.focus();
-            ta.select();
-            document.execCommand("copy");
-            document.body.removeChild(ta);
-          }
-          showToast("Copied.");
-          return true;
-        } catch (e) {
-          showToast("Copy failed.");
-          return false;
-        }
-      }
-
-      function allVerseTags(topicId) {
-        const tags = [];
-        for (const v of state.data.verses) {
-          if (v.topicId !== topicId) continue;
-          for (const t of (v.tags || [])) tags.push(t);
-        }
-        return [...new Set(tags)].sort((a, b) => a.localeCompare(b));
-      }
-
-      function getTopic(topicId) {
-        return state.data.topics.find(t => t.id === topicId);
-      }
-
-      function topicStats(topicId) {
-        return {
-          verses: state.data.verses.filter(v => v.topicId === topicId).length,
-          objections: state.data.objections.filter(o => o.topicId === topicId).length
-        };
-      }
-
-      function renderHome() {
-        const el = document.getElementById("viewHome");
-
-        el.innerHTML = `
-          <div class="stickyBar">
-            <div>
-              <div class="muted">Quick counts</div>
-              <div class="titleBig">Home</div>
-            </div>
-          </div>
-
-          <div class="divider"></div>
-
-          <div class="row two">
-            <div class="card tapCard" id="cardTopics" style="margin:0;">
-              <div class="muted">Topics</div>
-              <div style="font-size:22px; font-weight:800;">${state.data.topics.length}</div>
-            </div>
-
-            <div class="card tapCard" id="cardVerses" style="margin:0;">
-              <div class="muted">Supporting verses</div>
-              <div style="font-size:22px; font-weight:800;">${state.data.verses.length}</div>
-            </div>
-          </div>
-
-          <div class="row two" style="margin-top:10px;">
-            <div class="card tapCard" id="cardObjections" style="margin:0;">
-              <div class="muted">Objections</div>
-              <div style="font-size:22px; font-weight:800;">${state.data.objections.length}</div>
-            </div>
-
-            <div class="card tapCard" id="cardSearch" style="margin:0;">
-              <div class="muted">Tip</div>
-              <div>Tap here to open Search instantly.</div>
-            </div>
-          </div>
-        `;
-
-        document.getElementById("cardTopics").onclick = () => { renderTopics(); show("viewTopics"); };
-        document.getElementById("cardVerses").onclick = () => { renderTopics(); show("viewTopics"); };
-        document.getElementById("cardObjections").onclick = () => { renderTopics(); show("viewTopics"); };
-
-        document.getElementById("cardSearch").onclick = () => {
-          renderSearch();
-          show("viewSearch");
-          setTimeout(() => {
-            const box = document.getElementById("searchBox");
-            if (box) box.focus();
-          }, 80);
-        };
-      }
-
-      function renderTopics() {
-        const el = document.getElementById("viewTopics");
-        const topics = state.data.topics.slice().sort((a, b) => (a.title || "").localeCompare(b.title || ""));
-
-        el.innerHTML = `
-          <div class="stickyBar">
-            <div>
-              <div class="muted">Library</div>
-              <div class="titleBig">Topics</div>
-            </div>
-          </div>
-
-          <div class="divider"></div>
-
-          <div class="row two">
-            <div>
-              <div class="label">New topic</div>
-              <input id="newTopicTitle" placeholder="The Father as the only true God" />
-            </div>
-            <div style="align-self:end;">
-              <button class="primary" id="btnNewTopic">Add Topic</button>
-            </div>
-          </div>
-
-          <div class="divider"></div>
-
-          <div class="list" id="topicList"></div>
-        `;
-
-        const list = el.querySelector("#topicList");
-
-        if (topics.length === 0) {
-          list.innerHTML = `<div class="muted">No topics yet. Add one above.</div>`;
-        } else {
-          list.innerHTML = topics.map(t => {
-            const s = topicStats(t.id);
-            const claimPreview = (t.claim || "").trim();
-
-            return `
-              <div class="item tapCard" data-open="${t.id}" role="button" tabindex="0">
-                <div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start;">
-                  <div style="flex:1;">
-                    <div class="k" style="font-size:16px;">${esc(t.title)}</div>
-                    <div class="muted">${claimPreview ? "Claim: " + esc(claimPreview) : "No claim yet"}</div>
-                    <div class="muted">${s.verses} verses, ${s.objections} responses</div>
-                  </div>
-                  <div class="actions">
-                    <button data-del="${t.id}" class="danger">Delete</button>
-                  </div>
-                </div>
-              </div>
-            `;
-          }).join("");
-        }
-
-        el.querySelector("#btnNewTopic").addEventListener("click", () => {
-          const input = el.querySelector("#newTopicTitle");
-          const title = (input.value || "").trim();
-          if (!title) { showToast("Type a topic name first."); return; }
-
-          state.data.topics.push({ id: uid(), title, claim: "", createdAt: nowISO(), updatedAt: nowISO() });
-          input.value = "";
-          save();
-          renderTopics();
-          renderHome();
-          showToast("Topic added.");
-        });
-
-        list.addEventListener("click", (ev) => {
-          const delBtn = ev.target.closest("button[data-del]");
-          if (delBtn) {
-            const delId = delBtn.getAttribute("data-del");
-            if (!delId) return;
-
-            const topic = getTopic(delId);
-            if (!topic) return;
-
-            const deleted = {
-              topic: topic,
-              verses: state.data.verses.filter(v => v.topicId === delId),
-              objections: state.data.objections.filter(o => o.topicId === delId)
-            };
-
-            state.data.topics = state.data.topics.filter(t => t.id !== delId);
-            state.data.verses = state.data.verses.filter(v => v.topicId !== delId);
-            state.data.objections = state.data.objections.filter(o => o.topicId !== delId);
-            save();
-
-            state.undo = {
-              label: "Undo delete topic",
-              expiresAt: Date.now() + 8000,
-              restoreFn: () => {
-                state.data.topics.push(deleted.topic);
-                state.data.verses.push(...deleted.verses);
-                state.data.objections.push(...deleted.objections);
-                save();
-                renderTopics();
-                renderHome();
-                showToast("Restored.");
-              }
-            };
-
-            renderTopics();
-            renderHome();
-
-            showToast(`Deleted "${topic.title}".`, [{
-              label: "Undo",
-              onClick: () => {
-                if (state.undo && Date.now() <= state.undo.expiresAt) state.undo.restoreFn();
-                state.undo = null;
-              }
-            }]);
-
-            return;
-          }
-
-          const openEl = ev.target.closest("[data-open]");
-          if (!openEl) return;
-
-          const openId = openEl.getAttribute("data-open");
-          if (openId) openTopic(openId);
-        });
-
-        list.addEventListener("keydown", (ev) => {
-          if (ev.key !== "Enter" && ev.key !== " ") return;
-
-          const openEl = ev.target.closest("[data-open]");
-          if (!openEl) return;
-
-          ev.preventDefault();
-          const openId = openEl.getAttribute("data-open");
-          if (openId) openTopic(openId);
-        });
-      }
-
-      function openTopic(topicId, focusObjectionId, focusVerseId) {
-        state.currentTopicId = topicId;
-        state.currentFocusObjectionId = focusObjectionId || null;
-        state.currentFocusVerseId = focusVerseId || null;
-        state.verseTagFilter = "ALL";
-        renderTopicOverview(topicId);
-        show("viewTopicOverview");
-
-        if (state.currentFocusObjectionId) {
-          setTimeout(() => {
-            const el = document.getElementById("obj-" + state.currentFocusObjectionId);
-            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-          }, 50);
-        }
-
-        if (state.currentFocusVerseId) {
-          setTimeout(() => {
-            const el = document.getElementById("verse-" + state.currentFocusVerseId);
-            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-          }, 50);
-        }
-      }
-
-      function renderTopicOverview(topicId) {
-        const el = document.getElementById("viewTopicOverview");
-        const topic = getTopic(topicId);
-        if (!topic) {
-          el.innerHTML = `<div class="muted">Topic not found.</div>`;
-          return;
-        }
-
-        const tags = allVerseTags(topicId);
-
-        let verses = state.data.verses.filter(v => v.topicId === topicId);
-        if (state.verseTagFilter !== "ALL") verses = verses.filter(v => (v.tags || []).includes(state.verseTagFilter));
-        verses.sort((a, b) => bibleRefCompare(a.reference, b.reference));
-
-        const objections = state.data.objections
-          .filter(o => o.topicId === topicId)
-          .slice()
-          .sort((a, b) => (a.reference || "").localeCompare(b.reference || ""));
-
-        el.innerHTML = `
-          <div class="stickyBar">
-            <button class="ghost" id="btnBackToTopics">Back</button>
-            <div class="actions">
-              <button id="btnGoSearch">Search</button>
-              <button id="btnGoBackup">Backup</button>
-            </div>
-          </div>
-
-          <div class="muted">Topic overview</div>
-          <div class="titleBig">${esc(topic.title)}</div>
-
-          <div class="divider"></div>
-
-          <div class="card">
-            <div class="stickyBar">
-              <div>
-                <div class="k">Claim</div>
-                <div class="muted small">Read view first, edit below when needed.</div>
-              </div>
-            </div>
-            <div style="white-space:pre-wrap; margin-top:8px;">${esc(topic.claim || "") || `<span class="muted">No claim yet.</span>`}</div>
-
-            <details style="margin-top:12px;">
-  <summary>Edit claim</summary>
-  <div style="margin-top:10px;">
-    <textarea class="noteEditor" id="claimBox" placeholder="Claim...">${esc(topic.claim || "")}</textarea>
-    <div class="actions">
-      <button class="primary" id="btnSaveClaim">Save</button>
-    </div>
-  </div>
-</details>
-          </div>
-
-          <div class="card">
-            <div class="stickyBar">
-              <div>
-                <div class="k">Supporting verses</div>
-                <div class="muted small">Compact list for scanning.</div>
-              </div>
-              <div style="min-width:220px;">
-                <div class="label">Filter by tag</div>
-                <select id="tagFilter">
-                  <option value="ALL">All</option>
-                  ${tags.map(t => `<option value="${esc(t)}" ${t === state.verseTagFilter ? "selected" : ""}>${esc(t)}</option>`).join("")}
-                </select>
-              </div>
-            </div>
-
-            <div class="divider"></div>
-
-            <div class="list" id="verseList">
-              ${verses.length === 0 ? `<div class="muted">No verses yet.</div>` : verses.map(v => `
-                <div class="item" id="verse-${esc(v.id)}">
-                  <details>
-                    <summary>
-                      <div style="display:flex; justify-content:space-between; gap:10px; align-items:center;">
-                        <span class="k">${esc(v.reference)} ${v.starred ? "★" : ""}</span>
-                        <button type="button" data-copy-verse="${esc(v.id)}">📋</button>
-                      </div>
-                      ${(v.tags && v.tags.length) ? `<div class="muted">· ${esc(v.tags.join(", "))}</div>` : ``}
-                    </summary>
-
-                    <div class="divider"></div>
-
-                    ${(v.tags && v.tags.length)
-                      ? `<div>${(v.tags || []).map(t => `<span class="pill">${esc(t)}</span>`).join("")}</div>`
-                      : ``}
-
-                    ${v.text
-  ? `<div class="verseText" style="white-space:pre-wrap;">${esc(v.text)}</div>
-     ${v.translation ? `<div class="verseTranslation">(${esc(v.translation)})</div>` : ``}`
-  : ``
+function normalize(d){return {...d,topics:d.topics.map(t=>({...t,claim:str(t.claim),category:str(t.category)})),verses:d.verses.map(v=>({...v,tags:tags(v.tags),note:str(v.note),text:str(v.text),translation:str(v.translation),starred:!!v.starred})),objections:d.objections.map(o=>({...o,note:str(o.note),response:str(o.response),text:str(o.text),translation:str(o.translation),starred:!!o.starred})),trash:Array.isArray(d.trash)?d.trash:[]}}
+const raw=read(KEY);
+let data=empty();
+if(raw!==null){const d=parse(raw);if(valid(d))data=normalize(d);else{corrupt=true;storageError='Existing data could not be read safely. It has not been overwritten. Use More → Backup to export the original and restore a valid backup.'}}
+let prefs={theme:'auto',size:16,recent:[],start:'search',...(parse(read(PREF))||{})};
+if(!Array.isArray(prefs.recent))prefs.recent=[];
+let cache=parse(read(CACHE))||{};
+if(!cache||typeof cache!=='object'||Array.isArray(cache))cache={};
+let page='home',topicId=null,topicTab='verses',tagFilter='ALL',categoryFilter='ALL',searchQ='',searchFilter='all',favOnly=false,openItems=new Set(),readerRef='',readerResult=null,readerError='',readerBusy=false,readerSeq=0,toastTimer,modalDirty=false,previousFocus=null;
+const byId=(k,id)=>data[k].find(x=>x.id===id);
+const topicOf=id=>byId('topics',id);
+const itemKind=k=>k==='verses'?'verse':'objection';
+const arrayKind=k=>k==='verse'?'verses':'objections';
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),3600)}
+function persist(){if(corrupt){toast('Save blocked: restore a valid backup first.');return false}if(!write(KEY,data)){storageError='Could not save to device storage. Export your current work before closing.';toast(storageError);return false}storageError='';return true}
+function savePrefs(){write(PREF,prefs)}
+function applyTheme(){const auto=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;const dark=prefs.theme==='dark'||(prefs.theme==='auto'&&auto);document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.style.setProperty('--base',(Math.min(23,Math.max(16,Number(prefs.size)||16)))+'px');document.getElementById('themeBtn').textContent=dark?'☀':'☾';document.querySelector('meta[name=theme-color]').content=dark?'#101813':'#f6f5f0'}
+function refParts(ref){const s=clean(ref).toLowerCase().replace(/\./g,'').replace(/\s+/g,' ').replace(/^(\d)([a-z])/,'$1 $2');const m=s.match(/^(.+?)\s*(\d+)(?:\s*:\s*(\d+))?(?:\s*[-–]\s*(\d+)(?::(\d+))?)?$/);if(!m)return{book:999,ch:0,v:0,raw:s};const b=aliases.get(m[1].trim());return{book:b===undefined?999:b,ch:Number(m[2]),v:Number(m[3]||0),raw:s}}
+function refSort(a,b){const x=refParts(a.reference),y=refParts(b.reference);return x.book-y.book||x.ch-y.ch||x.v-y.v||x.raw.localeCompare(y.raw)}
+function normalizedRef(s){const r=refParts(s);if(r.book===999)return clean(s).toLowerCase();return books[r.book].toLowerCase()+' '+r.ch+(r.v?':'+r.v:'')}
+function searchText(s){return str(s).toLowerCase().replace(/[^\p{L}\p{N}:]+/gu,' ').trim()}
+function matches(q,fields){const query=searchText(q);if(!query)return true;const h=searchText(fields.join(' '));const ref=normalizedRef(q);return query.split(/\s+/).every(t=>h.includes(t))||(ref!==clean(q).toLowerCase()&&h.includes(searchText(ref)))}
+function snippet(s,q){s=str(s);if(!s)return '';const idx=s.toLowerCase().indexOf(clean(q).toLowerCase());const start=idx>100?idx-100:0;const slice=(start?'...':'')+s.slice(start,start+260)+(s.length>start+260?'...':'');if(!q)return esc(slice);const at=slice.toLowerCase().indexOf(clean(q).toLowerCase());return at<0?esc(slice):esc(slice.slice(0,at))+'<mark>'+esc(slice.slice(at,at+clean(q).length))+'</mark>'+esc(slice.slice(at+clean(q).length))}
+const btn=(label,action,attrs='',cls='')=>'<button type="button" class="'+cls+'" data-act="'+action+'" '+attrs+'>'+label+'</button>';
+const attr=(k,v)=>'data-'+k+'="'+esc(v)+'"';
+const chips=(items,selected,act)=>'<div class="chips">'+items.map(([id,label])=>btn(esc(label),act,attr('value',id)+' aria-pressed="'+(id===selected)+'"')).join('')+'</div>';
+const emptyMessage=s=>'<div class="empty">'+esc(s)+'</div>';
+const title=(h,sub='')=>'<div class="tight"><h1>'+esc(h)+'</h1>'+(sub?'<p class="muted">'+esc(sub)+'</p>':'')+'</div>';
+const tagHTML=ts=>ts.length?'<div class="tags">'+ts.map(t=>'<span class="tag">'+esc(t)+'</span>').join('')+'</div>':'';
+function count(id,k){return data[k].filter(x=>x.topicId===id).length}
+function touchRecent(kind,id){prefs.recent=[{kind,id},...prefs.recent.filter(x=>x&&!(x.kind===kind&&x.id===id))].slice(0,12);savePrefs()}
+function go(p,opts={}){if(modalBg.classList.contains('open')&&!closeModal())return;page=p;if(opts.q!==undefined)searchQ=opts.q;if(opts.filter)searchFilter=opts.filter;if(opts.fav!==undefined)favOnly=opts.fav;render();window.scrollTo(0,0)}
+function openTopic(id,tab='verses',focus=''){if(!topicOf(id))return;topicId=id;topicTab=tab;tagFilter='ALL';openItems=new Set(focus?[focus]:[]);touchRecent('topic',id);go('topic');if(focus)setTimeout(()=>{const el=document.getElementById('entry-'+focus);if(el){el.scrollIntoView({block:'start'});el.classList.add('focus-card')}},100)}
+function refresh(){const y=window.scrollY;render();window.scrollTo(0,y)}
+function navState(){document.querySelectorAll('[data-nav]').forEach(b=>{if(b.dataset.nav===(page==='topic'?'topics':page==='trash'?'more':page))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
+function render(){navState();let out='';if(page==='home')out=renderHome();if(page==='topics')out=renderTopics();if(page==='topic')out=renderTopic();if(page==='search')out=renderSearch();if(page==='bible')out=renderBible();if(page==='more')out=renderMore();if(page==='trash')out=renderTrash();app.innerHTML=(storageError?'<div class="notice danger-text">'+esc(storageError)+'</div>':'')+out;if(page==='search')displayResults()}
+function topicCard(t){return '<article class="list-item"><div class="between"><button class="open grow" data-act="open-topic" '+attr('id',t.id)+'><span class="title">'+esc(t.title)+'</span><span class="muted">'+count(t.id,'verses')+' verses · '+count(t.id,'objections')+' objections'+(t.category?' · '+esc(t.category):'')+'</span></button><span class="arrow" aria-hidden="true">›</span></div>'+(t.claim?'<div class="snippet">'+esc(t.claim)+'</div>':'')+'</article>'}
+function renderHome(){const fav=data.verses.filter(x=>x.starred).length+data.objections.filter(x=>x.starred).length;const recent=prefs.recent.map(r=>{if(!r)return '';if(r.kind==='topic'){const t=topicOf(r.id);return t?topicCard(t):''}const x=byId(arrayKind(r.kind),r.id);return x?resultCard(r.kind,x,''):''}).filter(Boolean).slice(0,5);
+ return title('Your study library')+'<div class="card hero"><h2>Find an answer, fast.</h2><p>Search your passages, claims and responses in one place.</p><button data-act="debate">Open debate search</button></div><div class="stats"><button class="stat" data-nav="topics"><strong>'+data.topics.length+'</strong><span>Topics</span></button><button class="stat" data-act="browse" data-value="verse"><strong>'+data.verses.length+'</strong><span>Verses</span></button><button class="stat" data-act="browse" data-value="objection"><strong>'+data.objections.length+'</strong><span>Objections</span></button></div><div class="row">'+btn('+ New topic','new-topic','','primary grow')+btn('★ Favorites ('+fav+')','favorites','','grow')+'</div><div class="section-title"><h2>Recently opened</h2></div><div class="card-list">'+(recent.join('')||emptyMessage('Your recent topics and passages will appear here.'))+'</div>'}
+function renderTopics(){const categories=[...new Set(data.topics.map(t=>t.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b));const list=data.topics.filter(t=>categoryFilter==='ALL'||t.category===categoryFilter).slice().sort((a,b)=>a.title.localeCompare(b.title));return '<div class="between">'+title('Topics',data.topics.length+' in your library')+btn('+ Add','new-topic','','primary')+'</div>'+(categories.length?chips([['ALL','All categories'],...categories.map(c=>[c,c])],categoryFilter,'category'):'')+'<input id="topicFilter" aria-label="Filter topics" placeholder="Find a topic..."><div id="topicResults" class="card-list">'+(list.map(topicCard).join('')||emptyMessage('No topics yet. Add your first topic.'))+'</div>'}
+function entryCard(kind,x,debate=false){const isV=kind==='verse',show=debate||openItems.has(x.id),ky=arrayKind(kind);const note=isV?x.note:x.response;const caption=isV?x.note:x.note;return '<article class="list-item" id="entry-'+esc(x.id)+'"><div class="between"><button class="open grow" data-act="toggle-entry" '+attr('id',x.id)+' '+attr('kind',kind)+' aria-expanded="'+show+'"><span class="title">'+esc(x.reference)+'</span><span class="muted">'+(isV?'Supporting verse':'Objection')+(x.translation?' · '+esc(x.translation):'')+'</span></button>'+btn(x.starred?'★':'☆','star',attr('id',x.id)+' '+attr('kind',kind)+' aria-label="'+(x.starred?'Unstar':'Star')+'"','star')+'</div>'+tagHTML(tags(x.tags))+
+ (!show?(caption?'<div class="snippet">'+esc(caption)+'</div>':(!isV&&x.response?'<div class="snippet">'+esc(x.response)+'</div>':'')):('<div class="divider"></div>'+(x.text?'<div class="scripture">'+esc(x.text)+'</div>'+(x.translation?'<div class="translation">'+esc(x.translation)+'</div>':''):'<p class="hint">No passage text saved.</p>')+(!isV&&x.note?'<div class="muted">'+esc(x.note)+'</div>':'')+'<div class="tight"><label>'+ (isV?'Notes':'Response')+'</label><div class="reading">'+(note?esc(note):'<span class="muted">Nothing added yet.</span>')+'</div></div>'+relatedHTML(kind,x)))+
+ '<div class="row">'+btn('Copy','copy-entry',attr('id',x.id)+' '+attr('kind',kind),'small-button')+btn('Edit','edit-entry',attr('id',x.id)+' '+attr('kind',kind),'small-button')+(!show?btn('Read','toggle-entry',attr('id',x.id)+' '+attr('kind',kind),'small-button quiet'):'')+'</div></article>'}
+function relatedHTML(kind,x){const norm=normalizedRef(x.reference);const links=[];for(const k of ['verses','objections'])for(const y of data[k]){if(y.id===x.id&&k===arrayKind(kind))continue;if(normalizedRef(y.reference)===norm)links.push([itemKind(k),y])}if(!links.length)return '';return '<div class="tight"><label>Same reference in your library</label>'+links.slice(0,6).map(([k,y])=>btn(esc((topicOf(y.topicId)||{}).title||'Topic')+' · '+(k==='verse'?'Verse':'Objection'),'jump',attr('kind',k)+' '+attr('id',y.id),'small-button')).join('')+'</div>'}
+function renderTopic(){const t=topicOf(topicId);if(!t)return title('Topic not found')+btn('Back to topics','topics','','primary');const v=data.verses.filter(x=>x.topicId===t.id).sort(refSort),o=data.objections.filter(x=>x.topicId===t.id).sort(refSort);const allTags=[...new Set(v.flatMap(x=>tags(x.tags)))].sort((a,b)=>a.localeCompare(b));let section='';if(topicTab==='verses')section='<div class="between"><h2>Supporting verses</h2>'+btn('+ Add verse','new-entry',attr('kind','verse'),'primary')+'</div>'+(allTags.length?chips([['ALL','All tags'],...allTags.map(t=>[t,t])],tagFilter,'tag'):'')+'<div class="card-list">'+(v.filter(x=>tagFilter==='ALL'||tags(x.tags).includes(tagFilter)).map(x=>entryCard('verse',x)).join('')||emptyMessage('No matching verses.'))+'</div>';
+ if(topicTab==='objections')section='<div class="between"><h2>Objections</h2>'+btn('+ Add','new-entry',attr('kind','objection'),'primary')+'</div><div class="card-list">'+(o.map(x=>entryCard('objection',x)).join('')||emptyMessage('No objections yet. Add a passage and response.'))+'</div>';
+ if(topicTab==='debate')section='<div class="notice">All passages and responses expanded for quick reading and copying.</div><h2>Objections</h2><div class="card-list">'+(o.map(x=>entryCard('objection',x,true)).join('')||emptyMessage('No objections yet.'))+'</div><h2>Supporting verses</h2><div class="card-list">'+(v.map(x=>entryCard('verse',x,true)).join('')||emptyMessage('No verses yet.'))+'</div>';
+ return btn('‹ Topics','topics','','quiet back')+'<div class="between">'+title(t.title,t.category||'')+btn('Edit','edit-topic',attr('id',t.id))+'</div><div class="card"><div class="between"><h2>Claim</h2>'+btn('Copy','copy-claim',attr('id',t.id),'small-button')+'</div><div class="reading">'+(t.claim?esc(t.claim):'<span class="muted">Add your main claim using Edit.</span>')+'</div></div>'+chips([['verses','Verses '+v.length],['objections','Objections '+o.length],['debate','Debate mode']],topicTab,'topic-tab')+section+'<div class="row">'+btn('Copy full study','copy-topic',attr('id',t.id),'grow')+'</div>'}
+function resultCard(kind,x,q){const t=kind==='topic'?x:topicOf(x.topicId);const heading=kind==='topic'?x.title:x.reference;const note=kind==='topic'?x.claim:kind==='objection'?(x.response||x.note||x.text):(x.note||x.text||tags(x.tags).join(', '));return '<article class="list-item"><button class="open" data-act="'+(kind==='topic'?'open-topic':'jump')+'" '+attr('kind',kind)+' '+attr('id',x.id)+'><span class="muted">'+(kind==='topic'?'Topic':esc(t?t.title:'')+' · '+(kind==='verse'?'Verse':'Objection'))+'</span><span class="title">'+esc(heading)+(x.starred?' <span class="star" aria-hidden="true">★</span>':'')+'</span>'+(note?'<span class="snippet">'+snippet(note,q)+'</span>':'')+'</button>'+(kind!=='topic'?'<div class="row">'+btn('Copy','copy-entry',attr('id',x.id)+' '+attr('kind',kind),'small-button')+btn('Open','jump',attr('id',x.id)+' '+attr('kind',kind),'small-button quiet')+'</div>':'')+'</article>'}
+function renderSearch(){return title('Search','All your studies, passages and responses')+'<input id="searchBox" type="search" aria-label="Search your library" placeholder="John 1:3, only true God..." value="'+esc(searchQ)+'" autocomplete="off">'+chips([['all','All'],['objection','Objections'],['verse','Verses'],['topic','Topics']],searchFilter,'search-filter')+'<div class="row">'+btn(favOnly?'★ Favorites only':'☆ Favorites','favorite-filter','aria-pressed="'+favOnly+'"','small-button '+(favOnly?'primary':''))+'<span class="muted grow" id="resultCount"></span></div><div id="searchResults" class="card-list"></div>'}
+function displayResults(){const results=document.getElementById('searchResults');if(!results)return;const q=clean(searchQ),hits=[];if((searchFilter==='all'||searchFilter==='topic')&&!favOnly)for(const t of data.topics){if(matches(q,[t.title,t.claim,t.category]))hits.push(['topic',t])}for(const kind of ['verse','objection']){if(searchFilter!=='all'&&searchFilter!==kind)continue;for(const x of data[arrayKind(kind)]){if(favOnly&&!x.starred)continue;const t=topicOf(x.topicId);if(matches(q,[x.reference,normalizedRef(x.reference),x.text,x.note,x.response,tags(x.tags).join(' '),t?t.title:'']))hits.push([kind,x])}}hits.sort((a,b)=>str(b[1].updatedAt).localeCompare(str(a[1].updatedAt)));document.getElementById('resultCount').textContent=hits.length+' result'+(hits.length===1?'':'s');results.innerHTML=hits.map(([k,x])=>resultCard(k,x,q)).join('')||emptyMessage('No matching studies or passages.')}
+function getCache(ref){const x=cache[clean(ref).toLowerCase()];return x&&typeof x.text==='string'&&Array.isArray(x.verses)?x:null}
+async function fetchPassage(ref){ref=clean(ref);if(!ref)throw Error('Enter a Bible reference.');const cached=getCache(ref);if(cached)return cached;const ctl=typeof AbortController!=='undefined'?new AbortController():null;const timer=ctl?setTimeout(()=>ctl.abort(),12000):null;try{const resp=await fetch('https://bible-api.com/'+encodeURIComponent(ref)+'?translation=web',ctl?{signal:ctl.signal}:{});if(!resp.ok)throw Error('Could not find this passage. Check the reference and your connection.');const json=await resp.json();if(!clean(json.text))throw Error('No verse text returned.');const got={reference:str(json.reference)||ref,text:clean(json.text),translation:str(json.translation_name)||'World English Bible',verses:Array.isArray(json.verses)?json.verses.map(v=>({book_name:str(v.book_name),chapter:v.chapter,verse:v.verse,text:clean(v.text)})):[],savedAt:now()};cache[ref.toLowerCase()]=got;const keys=Object.keys(cache);if(keys.length>80)keys.sort((a,b)=>str(cache[a].savedAt).localeCompare(str(cache[b].savedAt))).slice(0,keys.length-80).forEach(k=>delete cache[k]);write(CACHE,cache);return got}finally{if(timer)clearTimeout(timer)}}
+function renderBible(){const r=refParts(readerResult?readerResult.reference:readerRef);const nav=r.book<999&&r.ch>0;let content=readerBusy?'<div class="notice">Loading passage...</div>':readerError?'<div class="notice danger-text">'+esc(readerError)+'</div>':'';if(readerResult){const x=readerResult;content+='<div class="card"><div class="between"><h2>'+esc(x.reference)+'</h2>'+btn('Copy','copy-passage','','small-button')+'</div><div class="muted">'+esc(x.translation)+'</div><div class="chapter">'+(x.verses.length?x.verses.map(v=>'<div class="verse-line"><span class="verse-num">'+esc(v.verse)+'</span>'+esc(v.text)+'</div>').join(''):'<div class="scripture">'+esc(x.text)+'</div>')+'</div>'+btn('+ Save to topic','save-passage','','primary block')+'</div>'}return title('Bible reader','World English Bible · recently fetched passages work offline')+'<form id="bibleForm" class="row"><input class="grow" id="bibleRef" aria-label="Bible reference" placeholder="John 17 or John 17:3" value="'+esc(readerRef)+'" required><button class="primary" type="submit">Read</button></form><div class="row">'+btn('Choose chapter','choose-chapter','','grow')+(nav?btn('‹ Chapter','chapter-step',attr('step','-1'))+btn('Chapter ›','chapter-step',attr('step','1')):'')+'</div>'+content+(!readerResult&&!readerBusy?'<div class="card"><h2>Saved for offline reading</h2><div class="stack">'+(Object.values(cache).filter(x=>x&&x.reference&&x.text).sort((a,b)=>str(b.savedAt).localeCompare(str(a.savedAt))).slice(0,8).map(x=>btn(esc(x.reference),'cached-passage',attr('value',Object.keys(cache).find(k=>cache[k]===x)),'block')).join('')||'<p class="muted">Passages you look up online appear here.</p>')+'</div></div>':'')}
+async function readBible(ref){readerRef=clean(ref);if(!readerRef)return;const seq=++readerSeq;readerBusy=true;readerError='';readerResult=null;go('bible');try{const got=await fetchPassage(readerRef);if(seq!==readerSeq)return;readerResult=got}catch(e){if(seq!==readerSeq)return;readerError=e.name==='AbortError'?'The request timed out. Try again when connected.':(e.message||'Could not load passage.')}finally{if(seq===readerSeq){readerBusy=false;if(page==='bible')refresh()}}}
+function renderMore(){const recovery=read(RECOVERY);return title('More')+'<div class="card"><h2>Backup and transfer</h2><p class="muted">Your study data stays on this device. Export a JSON backup to protect it or transfer it to another device.</p><div class="row">'+btn('Copy backup','copy-backup','','primary grow')+btn('Save JSON file','download-backup','','grow')+'</div>'+btn('View / select backup text','view-backup','','block')+btn('Import backup','import-backup','','block')+(recovery?btn('Restore pre-import backup','restore-recovery','','block'):'')+(corrupt?btn('View original unreadable data','raw-backup','','block'):'')+'</div><div class="card"><h2>Preferences</h2><div class="field"><label for="startPage">Start page</label><select id="startPage"><option value="search" '+(prefs.start==='search'?'selected':'')+'>Search</option><option value="home" '+(prefs.start==='home'?'selected':'')+'>Home</option><option value="topics" '+(prefs.start==='topics'?'selected':'')+'>Topics</option><option value="bible" '+(prefs.start==='bible'?'selected':'')+'>Bible reader</option></select></div><div class="field"><label for="themeChoice">Appearance</label><select id="themeChoice"><option value="auto" '+(prefs.theme==='auto'?'selected':'')+'>Match device</option><option value="light" '+(prefs.theme==='light'?'selected':'')+'>Light</option><option value="dark" '+(prefs.theme==='dark'?'selected':'')+'>Dark</option></select></div><div class="field"><label for="sizeChoice">Reading text size</label><select id="sizeChoice">'+[16,18,20,23].map(n=>'<option value="'+n+'" '+(Number(prefs.size)===n?'selected':'')+'>'+({16:'Default',18:'Large',20:'Extra large',23:'Largest'}[n])+'</option>').join('')+'</select></div></div><div class="card"><h2>Deleted items</h2><p class="muted">Restore deleted studies, verses and objections from the recycle bin.</p>'+btn('Recycle bin · '+data.trash.length,'trash','','block')+'</div><p class="muted">Bible Study Builder '+VERSION+' · Compatible with version 1 JSON backups. Online lookups use bible-api.com (WEB).</p>'}
+function renderTrash(){return btn('‹ More','more','','quiet back')+title('Recycle bin','Deleted items remain here until restored.')+'<div class="card-list">'+(data.trash.slice().reverse().map(x=>'<article class="list-item"><div class="title">'+esc(x.item.title||x.item.reference||'Deleted item')+'</div><p class="muted">'+esc(x.kind)+' · '+esc(str(x.deletedAt).slice(0,10))+'</p><div class="row">'+btn('Restore','restore-trash',attr('id',x.id),'primary')+btn('Delete permanently','purge-trash',attr('id',x.id),'danger')+'</div></article>').join('')||emptyMessage('Nothing in the recycle bin.'))+'</div>'}
+function showModal(heading,html,dirty=false){previousFocus=document.activeElement;modalDirty=false;modal.innerHTML='<div class="between"><div id="modalTitle" class="modal-title">'+esc(heading)+'</div>'+btn('Close','close-modal','','quiet')+'</div>'+html;modalBg.classList.add('open');document.body.classList.add('modal-open');if(dirty)modal.addEventListener('input',markDirty,{once:true});modal.querySelector('button').focus()}
+function markDirty(){modalDirty=true}
+function closeModal(force=false){if(!modalBg.classList.contains('open'))return true;if(!force&&modalDirty&&!confirm('Discard unsaved changes?'))return false;modal.removeEventListener('input',markDirty);modalBg.classList.remove('open');document.body.classList.remove('modal-open');modal.innerHTML='';modalDirty=false;if(previousFocus&&previousFocus.isConnected)previousFocus.focus();return true}
+const field=(id,label,value='',placeholder='',area=false)=>'<div class="field"><label for="'+id+'">'+esc(label)+'</label>'+(area?'<textarea id="'+id+'" placeholder="'+esc(placeholder)+'">'+esc(value)+'</textarea>':'<input id="'+id+'" value="'+esc(value)+'" placeholder="'+esc(placeholder)+'">')+'</div>';
+let editor=null;
+function editTopic(id){const t=id?topicOf(id):null;if(id&&!t)return;editor={type:'topic',id:id||null};showModal(t?'Edit topic':'New topic','<form id="topicForm" class="stack">'+field('eTitle','Topic name',t?t.title:'','e.g. The Father as the only true God')+field('eCategory','Category (optional)',t?t.category:'','e.g. God, Christology')+field('eClaim','Main claim',t?t.claim:'','What are you defending?',true)+'<button type="submit" class="primary block">Save topic</button>'+(t?btn('Move topic to recycle bin','delete-topic',attr('id',t.id),'danger block'):'')+'</form>',true)}
+function editEntry(kind,id=null,seed=null){const k=arrayKind(kind);const x=id?byId(k,id):seed||{};if(id&&!x)return;editor={type:'entry',kind,id,topicId:id?x.topicId:topicId};const t=topicOf(editor.topicId);const choices=data.topics.slice().sort((a,b)=>a.title.localeCompare(b.title));const isV=kind==='verse';showModal(id?'Edit '+kind:'Add '+kind,'<form id="entryForm" class="stack"><div class="field"><label for="eTopic">Topic</label><select id="eTopic" required><option value="">Select a topic</option>'+choices.map(t=>'<option value="'+esc(t.id)+'" '+(t.id===editor.topicId?'selected':'')+'>'+esc(t.title)+'</option>').join('')+'</select></div>'+(!choices.length?'<div class="notice">Create a topic first.</div>':'')+field('eRef','Scripture reference',x.reference||'','e.g. John 17:3')+'<div class="row">'+btn('Fetch WEB text','fetch-edit','','primary grow')+'</div><p id="fetchStatus" class="hint">Fetch online or paste Scripture text manually. Saved passages can be read offline.</p>'+field('eText','Passage text',x.text||'','Scripture text (optional)',true)+field('eTranslation','Translation',x.translation||'','e.g. WEB or ESV')+(isV?field('eTags','Tags (comma separated)',tags(x.tags).join(', '),'Father, One God'):'')+field('eNote',isV?'Notes':'Short objection / reminder',x.note||'','',true)+(!isV?field('eResponse','Your response',x.response||'','Write your response...',true):'')+'<label class="row" style="font-weight:500"><input type="checkbox" id="autoFetch" checked style="width:20px;min-height:20px;accent-color:var(--accent)"> Fetch WEB automatically if passage is empty</label><button class="primary block" type="submit" '+(!choices.length?'disabled':'')+'>Save '+kind+'</button>'+(id?btn('Move to recycle bin','delete-entry',attr('id',id)+' '+attr('kind',kind),'danger block'):'')+'</form>',true)}
+function val(id){return clean(document.getElementById(id).value)}
+function requireWritable(){if(corrupt){toast('Restore valid data using More → Backup first.');return false}return true}
+function saveTopicForm(){if(!requireWritable())return;const name=val('eTitle');if(!name){toast('Enter a topic name.');return}let t=editor.id?topicOf(editor.id):null;if(!t){t={id:uid(),createdAt:now()};data.topics.push(t)}Object.assign(t,{title:name,category:val('eCategory'),claim:val('eClaim'),updatedAt:now()});persist();closeModal(true);openTopic(t.id);if(!storageError)toast('Topic saved.')}
+function saveEntryForm(){if(!requireWritable())return;const kind=editor.kind,k=arrayKind(kind),ref=val('eRef'),tid=val('eTopic');if(!ref||!topicOf(tid)){toast('Choose a topic and enter a reference.');return}let x=editor.id?byId(k,editor.id):null;if(!x){x={id:uid(),createdAt:now(),starred:false};data[k].push(x)}const refChanged=clean(x.reference)&&clean(x.reference)!==ref;if(refChanged&&clean(x.text)&&clean(x.text)===val('eText')&&!confirm('The reference changed but the passage text did not. Save this text with the new reference?'))return;Object.assign(x,{topicId:tid,reference:ref,text:val('eText'),translation:val('eTranslation'),note:val('eNote'),updatedAt:now()});if(kind==='verse')x.tags=tags(val('eTags'));else x.response=val('eResponse');topicOf(tid).updatedAt=now();const auto=document.getElementById('autoFetch');const shouldFetch=auto&&auto.checked&&!x.text;persist();closeModal(true);touchRecent(kind,x.id);openTopic(tid,k,x.id);if(!storageError)toast(shouldFetch?'Saved. Fetching passage...':'Saved.');if(shouldFetch)autoFetchSaved(kind,x.id,ref,x)}
+async function autoFetchSaved(kind,id,ref,original){try{const got=await fetchPassage(ref);const current=byId(arrayKind(kind),id);if(current!==original||current.reference!==ref||current.text||corrupt)return;current.text=got.text;current.translation=got.translation;current.updatedAt=now();persist();if(page==='topic'&&topicId===current.topicId&&!modalBg.classList.contains('open'))refresh();if(!storageError)toast('Passage added.')}catch(_){toast('Saved without passage text. Use Edit to try again.')}}
+async function fetchEdit(button){const ref=val('eRef');if(!ref){toast('Enter a reference first.');return}const status=document.getElementById('fetchStatus'),textBox=document.getElementById('eText'),translation=document.getElementById('eTranslation');const oldText=textBox.value;if(oldText.trim()&&!confirm('Replace the current passage text with WEB text?'))return;button.disabled=true;status.textContent='Fetching...';try{const got=await fetchPassage(ref);if(!textBox.isConnected)return;if(val('eRef')!==ref||textBox.value!==oldText){status.textContent='Reference or passage changed. Fetch again to update.';return}textBox.value=got.text;translation.value=got.translation;modalDirty=true;status.textContent='Passage fetched. Tap Save to keep it.'}catch(e){if(status.isConnected)status.textContent='Could not fetch passage. Your existing text is unchanged.'}finally{if(button.isConnected)button.disabled=false}}
+function textEntry(kind,x){const t=topicOf(x.topicId);return [x.reference,x.text?x.text:'',x.translation?'('+x.translation+')':'',x.note?'\n'+(kind==='verse'?'Notes: ':'Objection: ')+x.note:'',kind==='objection'&&x.response?'\nResponse: '+x.response:'',t?'\nTopic: '+t.title:''].filter(Boolean).join('\n')}
+function textTopic(t){return [t.title,t.category,t.claim?'\nCLAIM\n'+t.claim:'','\nSUPPORTING VERSES',...data.verses.filter(x=>x.topicId===t.id).sort(refSort).map(x=>textEntry('verse',x)),'\nOBJECTIONS AND RESPONSES',...data.objections.filter(x=>x.topicId===t.id).sort(refSort).map(x=>textEntry('objection',x))].filter(Boolean).join('\n\n')}
+async function copy(text){if(!clean(text)){toast('Nothing to copy.');return}try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);toast('Copied.');return}}catch(_){}let ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;top:0;left:0;opacity:0;width:1px;height:1px';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,ta.value.length);let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();if(ok){toast('Copied.');return}if(modalBg.classList.contains('open')){toast('Copy unavailable. Select the backup text manually.');return}showModal('Copy text','<p class="muted">Your browser blocked clipboard access. Select and copy the text below.</p><textarea id="manualCopy" readonly>'+esc(text)+'</textarea>'+btn('Select all','select-copy','','primary'))}
+function removeItem(kind,id){if(!requireWritable())return;const k=kind==='topic'?'topics':arrayKind(kind),x=byId(k,id);if(!x)return;if(!confirm('Move '+(kind==='topic'?'this topic and its passages':'this '+kind)+' to the recycle bin?'))return;const record={id:uid(),kind,item:x,deletedAt:now()};if(kind==='topic'){record.verses=data.verses.filter(v=>v.topicId===id);record.objections=data.objections.filter(o=>o.topicId===id);data.verses=data.verses.filter(v=>v.topicId!==id);data.objections=data.objections.filter(o=>o.topicId!==id)}data[k]=data[k].filter(y=>y.id!==id);data.trash.push(record);persist();closeModal(true);if(kind==='topic')go('topics');else refresh();if(!storageError)toast('Moved to recycle bin.')}
+function restoreTrash(id){if(!requireWritable())return;const r=data.trash.find(x=>x.id===id);if(!r)return;const k=r.kind==='topic'?'topics':arrayKind(r.kind);if(byId(k,r.item.id)){toast('An item with this ID already exists.');return}if(r.kind!=='topic'&&!topicOf(r.item.topicId)){toast('Restore the original topic first.');return}if(r.kind==='topic'){const vs=Array.isArray(r.verses)?r.verses:[],os=Array.isArray(r.objections)?r.objections:[];if(vs.some(v=>byId('verses',v.id))||os.some(o=>byId('objections',o.id))){toast('Cannot restore because some passage IDs already exist.');return}data.verses.push(...vs);data.objections.push(...os)}data[k].push(r.item);data.trash=data.trash.filter(x=>x.id!==id);data=normalize(data);persist();refresh();if(!storageError)toast('Restored.')}
+function backupText(){return JSON.stringify(data,null,2)}
+function downloadBackup(){const url=URL.createObjectURL(new Blob([backupText()],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='Bible_Study_Backup_'+now().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);toast('Export requested. If downloads are blocked, use Copy backup.')}
+function viewBackup(text){showModal('Backup text','<p class="muted">Copy this JSON into Notes or keep it in Files.</p><textarea id="manualCopy" class="backup-json" readonly>'+esc(text)+'</textarea><div class="row">'+btn('Select all','select-copy','','grow')+btn('Copy','copy-manual','','primary grow')+'</div>')}
+function importModal(){showModal('Import backup','<p class="muted">Importing replaces the current library. A recovery copy is saved first if storage allows it.</p><div class="field"><label for="backupFile">Choose JSON file (optional)</label><input type="file" id="backupFile" accept=".json,application/json"></div><textarea id="importText" class="backup-json" placeholder="Or paste backup JSON here..."></textarea>'+btn('Import and replace','do-import','','primary block'),true)}
+function replaceData(incoming,backup=true){if(!valid(incoming)){toast('Invalid backup. Nothing was replaced.');return false}const imported=normalize(incoming);if(backup){const original=read(KEY);if(original!==null){try{localStorage.setItem(RECOVERY,original)}catch(e){toast('Could not create a recovery backup. Import canceled.');return false}}else if(!write(RECOVERY,data)){toast('Could not save recovery backup. Import canceled.');return false}}if(!write(KEY,imported)){toast('Storage is full or unavailable. Import canceled.');return false}data=imported;corrupt=false;storageError='';prefs.recent=[];savePrefs();closeModal(true);go('topics');toast('Backup restored.');return true}
+function chooseChapter(){const r=refParts(readerRef),selected=r.book<999?r.book:42;showModal('Choose chapter','<div class="field"><label for="bookChoice">Book</label><select id="bookChoice">'+books.map((b,i)=>'<option value="'+i+'" '+(i===selected?'selected':'')+'>'+esc(b)+'</option>').join('')+'</select></div><div class="field"><label for="chapterChoice">Chapter</label><select id="chapterChoice">'+Array.from({length:chapters[selected]},(_,i)=>'<option value="'+(i+1)+'" '+(r.ch===i+1?'selected':'')+'>'+(i+1)+'</option>').join('')+'</select></div>'+btn('Read chapter','read-chapter','','primary block'))}
+function chapterStep(step){const r=refParts(readerResult?readerResult.reference:readerRef);if(r.book===999)return;let b=r.book,c=r.ch+step;if(c<1){if(b===0)return;b--;c=chapters[b]}if(c>chapters[b]){if(b===books.length-1)return;b++;c=1}readBible(books[b]+' '+c)}
+function jump(kind,id){const x=byId(arrayKind(kind),id);if(!x)return;touchRecent(kind,id);openTopic(x.topicId,arrayKind(kind),id)}
+function handleClick(e){const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.nav){const p=b.dataset.nav;if(p==='search'){searchQ='';searchFilter='all';favOnly=false}if(p==='topics')categoryFilter='ALL';go(p);return}const a=b.dataset.act,id=b.dataset.id,k=b.dataset.kind,v=b.dataset.value;if(!a)return;
+ switch(a){
+ case 'topics':go('topics');break;case 'more':go('more');break;case 'trash':go('trash');break;
+ case 'new-topic':editTopic(null);break;case 'edit-topic':editTopic(id);break;case 'open-topic':openTopic(id);break;case 'new-entry':editEntry(k);break;case 'edit-entry':editEntry(k,id);break;
+ case 'category':categoryFilter=v;refresh();break;case 'topic-tab':topicTab=v;openItems=new Set();refresh();break;case 'tag':tagFilter=v;refresh();break;
+ case 'toggle-entry':if(topicTab==='debate'){touchRecent(k,id);return}if(openItems.has(id))openItems.delete(id);else{openItems.add(id);touchRecent(k,id)}refresh();break;
+ case 'star':{const x=byId(arrayKind(k),id);if(x&&requireWritable()){x.starred=!x.starred;x.updatedAt=now();persist();refresh();if(!storageError)toast(x.starred?'Added to favorites.':'Removed from favorites.')}break}
+ case 'copy-entry':{const x=byId(arrayKind(k),id);if(x)copy(textEntry(k,x));break}
+ case 'copy-claim':{const x=topicOf(id);if(x)copy(x.claim);break}
+ case 'copy-topic':{const x=topicOf(id);if(x)copy(textTopic(x));break}
+ case 'jump':jump(k,id);break;case 'debate':go('search',{q:'',filter:'objection',fav:false});document.getElementById('searchBox').focus();break;
+ case 'browse':go('search',{q:'',filter:v,fav:false});break;case 'favorites':go('search',{q:'',filter:'all',fav:true});break;
+ case 'search-filter':searchFilter=v;refresh();break;case 'favorite-filter':favOnly=!favOnly;refresh();break;
+ case 'close-modal':closeModal();break;case 'fetch-edit':fetchEdit(b);break;case 'delete-topic':removeItem('topic',id);break;case 'delete-entry':removeItem(k,id);break;
+ case 'restore-trash':restoreTrash(id);break;case 'purge-trash':if(requireWritable()&&confirm('Permanently delete this item?')){data.trash=data.trash.filter(x=>x.id!==id);persist();refresh()}break;
+ case 'choose-chapter':chooseChapter();break;case 'read-chapter':{const ref=books[Number(val('bookChoice'))]+' '+val('chapterChoice');closeModal(true);readBible(ref);break}
+ case 'chapter-step':chapterStep(Number(b.dataset.step));break;case 'cached-passage':readerRef=v;readerResult=getCache(v);readerError='';readerBusy=false;readerSeq++;refresh();break;case 'copy-passage':if(readerResult)copy(readerResult.reference+'\n'+readerResult.text+'\n('+readerResult.translation+')');break;
+ case 'save-passage':if(readerResult){if(!data.topics.length){toast('Create a topic first.');editTopic(null)}else{topicId=null;editEntry('verse',null,readerResult)}}break;
+ case 'copy-backup':copy(backupText());break;case 'download-backup':downloadBackup();break;case 'view-backup':viewBackup(backupText());break;case 'raw-backup':viewBackup(read(KEY)||'');break;
+ case 'select-copy':{const t=document.getElementById('manualCopy');t.focus();t.select();t.setSelectionRange(0,t.value.length);break}
+ case 'copy-manual':copy(document.getElementById('manualCopy').value);break;case 'import-backup':importModal();break;
+ case 'do-import':{const obj=parse(val('importText'));if(!valid(obj)){toast('Invalid backup format or missing topic links. Nothing replaced.');return}if(confirm('Replace your current library with '+obj.topics.length+' topics, '+obj.verses.length+' verses, and '+obj.objections.length+' objections?'))replaceData(obj);break}
+ case 'restore-recovery':{const obj=parse(read(RECOVERY));if(!valid(obj)){toast('Recovery copy is not a valid backup. Your library was not changed.');break}if(confirm('Restore the saved recovery copy? The current library will become the new recovery copy.'))replaceData(obj);break}
+ }
 }
-${v.note
-  ? `<div id="vnote-preview-${esc(v.id)}" class="muted" style="white-space:pre-wrap; margin-top:8px;">${esc(v.note)}</div>`
-  : `<div id="vnote-preview-${esc(v.id)}" class="muted" style="margin-top:8px;">No notes.</div>`
-}
-                    <div class="row two" style="margin-top:10px;">
-  <div>
-    <div class="label">Reference</div>
-    <input data-edit-vref="${v.id}" value="${esc(v.reference)}" />
-  </div>
-  <div>
-    <div class="label">Tags</div>
-    <input data-edit-vtags="${v.id}" value="${esc((v.tags || []).join(", "))}" />
-  </div>
-</div>
-
-<div style="margin-top:10px;">
-  <div class="label">Notes</div>
-  <textarea class="noteEditor" data-edit-vnote="${v.id}">${esc(v.note || "")}</textarea>
-</div>
-
-<div class="actions" style="margin-top:10px;">
-  <button class="primary" data-save-verse="${v.id}">Save</button>
-  <button data-star-verse="${v.id}">
-    ${v.starred ? "Unstar" : "Star"}
-  </button>
-  <button class="danger" data-del-verse="${v.id}">Delete</button>
-</div>
-                  </details>
-                </div>
-              `).join("")}
-            </div>
-
-            <details style="margin-top:12px;">
-              <summary>Add a verse</summary>
-              <div style="margin-top:10px;">
-                <div class="row two">
-                  <div>
-                    <div class="label">Reference</div>
-                    <input id="vRef" placeholder="John 17:3" />
-                  </div>
-                  <div>
-                    <div class="label">Tags (comma separated)</div>
-                    <input id="vTags" placeholder="Father, One God" />
-                  </div>
-                </div>
-                <div style="margin-top:10px;">
-                  <div class="label">Notes</div>
-                  <textarea id="vNote" placeholder="Notes..."></textarea>
-                </div>
-                <div class="actions">
-                  <button class="primary" id="btnAddVerse">Add</button>
-                </div>
-              </div>
-            </details>
-          </div>
-
-          <div class="card">
-            <div class="stickyBar">
-              <div>
-                <div class="k">Objection Responses</div>
-                <div class="muted small">Each objection verse has its own response.</div>
-              </div>
-              <div class="muted small">${objections.length} items</div>
-            </div>
-
-            <div class="divider"></div>
-
-            <div class="list" id="objList">
-              ${objections.length === 0 ? `<div class="muted">No objections yet.</div>` : objections.map(o => `
-                <div class="item" id="obj-${esc(o.id)}">
-                  <details>
-                    <summary>
-                      <div style="display:flex; justify-content:space-between; gap:10px; align-items:center;">
-                        <span class="k">${esc(o.reference)}</span>
-                        <button type="button" data-copy-obj="${esc(o.id)}">📋</button>
-                      </div>
-                      ${o.note ? `<div class="muted">· ${esc(o.note)}</div>` : ``}
-                    </summary>
-
-                    <div class="divider"></div>
-
-                    <div style="white-space:pre-wrap;">
-                      ${esc(o.response || "") || `<span class="muted">No objection response yet.</span>`}
-                    </div>
-
-                    <details style="margin-top:12px;">
-                      <summary>Edit objection response</summary>
-
-                      <div class="row two" style="margin-top:10px;">
-  <div>
-    <div class="label">Objection verse</div>
-    <input data-edit-oref="${esc(o.id)}" value="${esc(o.reference)}" />
-  </div>
-  <div>
-    <div class="label">Note (optional)</div>
-    <input data-edit-onote="${esc(o.id)}" value="${esc(o.note || "")}" />
-  </div>
-</div>
-
-<div style="margin-top:10px;">
-  <div class="label">Objection response</div>
-  <textarea class="noteEditor" data-edit-oresp="${esc(o.id)}">${esc(o.response || "")}</textarea>
-</div>
-
-<div class="actions">
-  <button class="primary" data-save-obj="${esc(o.id)}">Save</button>
-  <button class="danger" data-del-obj="${esc(o.id)}">Delete</button>
-</div>
-                    </details>
-                  </details>
-                </div>
-              `).join("")}
-            </div>
-
-            <details style="margin-top:12px;">
-              <summary>Add an objection</summary>
-              <div style="margin-top:10px;">
-                <div class="row two">
-                  <div>
-                    <div class="label">Objection verse</div>
-                    <input id="oRef" placeholder="John 1:1" />
-                  </div>
-                  <div>
-                    <div class="label">Note (optional)</div>
-                    <input id="oNote" placeholder="Short reminder" />
-                  </div>
-                </div>
-                <div style="margin-top:10px;">
-                  <div class="label">Response</div>
-                  <textarea class="noteEditor" id="oResp" placeholder="Response..."></textarea>
-                </div>
-                <div class="actions">
-                  <button class="primary" id="btnAddObj">Add</button>
-                </div>
-              </div>
-            </details>
-          </div>
-        `;
-
-        el.querySelector("#btnBackToTopics").addEventListener("click", () => {
-          renderTopics();
-          show("viewTopics");
-        });
-
-        el.querySelector("#btnGoSearch").addEventListener("click", () => {
-          renderSearch();
-          show("viewSearch");
-        });
-
-        el.querySelector("#btnGoBackup").addEventListener("click", () => {
-          renderBackup();
-          show("viewBackup");
-        });
-
-        el.querySelector("#btnSaveClaim").addEventListener("click", () => {
-          topic.claim = (el.querySelector("#claimBox").value || "").trim();
-          topic.updatedAt = nowISO();
-          save();
-          renderHome();
-          showToast("Claim saved.");
-          renderTopicOverview(topicId);
-        });
-
-        el.querySelector("#tagFilter").addEventListener("change", (ev) => {
-  state.verseTagFilter = ev.target.value;
-  renderTopicOverview(topicId);
-});
-
-el.querySelectorAll(".noteEditor").forEach(t => {
-  autoGrowTextarea(t);
-
-  t.addEventListener("input", () => {
-    autoGrowTextarea(t);
-  });
-});
-
-
-        // === AUTO-FETCH-ON-REF-EDIT START ===
-        function scheduleFetchForVerse(v) {
-          debounce("fetch-verse-" + v.id, 900, async () => {
-            const refNow = (v.reference || "").trim();
-            if (!refNow) return;
-
-            v.text = "Fetching verse text...";
-            v.translation = "";
-            v.updatedAt = nowISO();
-            save();
-            renderTopicOverview(topicId);
-
-            try {
-              const got = await fetchVerseText(refNow);
-              v.text = (got && got.text) ? got.text : "Verse text was empty from the API.";
-              v.translation = (got && got.translation) ? got.translation : "WEB";
-              v.updatedAt = nowISO();
-              save();
-              renderTopicOverview(topicId);
-              showToast("Verse text updated.");
-            } catch (e) {
-              v.text = "Could not fetch verse text. Check internet or API blocking.";
-              v.translation = "";
-              v.updatedAt = nowISO();
-              save();
-              renderTopicOverview(topicId);
-              showToast("Could not fetch verse text.");
-            }
-          });
-        }
-        // === AUTO-FETCH-ON-REF-EDIT END ===
-
-        
-
-        // Verse list: copy, star, delete
-        el.querySelector("#verseList").addEventListener("click", async (ev) => {
-  const copyBtn = ev.target.closest("button[data-copy-verse]");
-  if (copyBtn) {
-    const copyId = copyBtn.getAttribute("data-copy-verse");
-    const v = state.data.verses.find(x => x.id === copyId);
-    if (!v) return;
-
-    const topicLocal = getTopic(v.topicId);
-    const lines = [];
-
-    lines.push(v.reference || "");
-    if (v.text) lines.push(String(v.text).trim());
-    if (v.translation) lines.push("(" + v.translation + ")");
-
-    if (v.note) {
-      lines.push("");
-      lines.push("Notes:");
-      lines.push(String(v.note).trim());
-    }
-
-    if (topicLocal && topicLocal.title) {
-      lines.push("");
-      lines.push("Topic: " + topicLocal.title);
-    }
-
-    await copyText(lines.join("\n"));
-    return;
-  }
-
-  const saveVerseBtn = ev.target.closest("button[data-save-verse]");
-  if (saveVerseBtn) {
-    const id = saveVerseBtn.getAttribute("data-save-verse");
-    const v = state.data.verses.find(x => x.id === id);
-    if (!v) return;
-
-    const r = el.querySelector(`[data-edit-vref="${id}"]`);
-    const t = el.querySelector(`[data-edit-vtags="${id}"]`);
-    const n = el.querySelector(`[data-edit-vnote="${id}"]`);
-    if (!r || !t || !n) return;
-
-    const oldRef = (v.reference || "").trim();
-    const newRef = (r.value || "").trim();
-
-    v.reference = newRef;
-    v.tags = (t.value || "").split(",").map(x => x.trim()).filter(Boolean);
-    v.note = (n.value || "").trim();
-    v.updatedAt = nowISO();
-    save();
-
-    const preview = el.querySelector(`#vnote-preview-${id}`);
-    if (preview) {
-      if (v.note) {
-        preview.style.whiteSpace = "pre-wrap";
-        preview.textContent = v.note;
-      } else {
-        preview.style.whiteSpace = "normal";
-        preview.textContent = "No notes.";
-      }
-    }
-
-    showToast("Verse saved");
-
-    if (newRef && newRef !== oldRef) {
-      scheduleFetchForVerse(v);
-    }
-
-    return;
-  }
-
-  const btn = ev.target.closest("button");
-  if (!btn) return;
-
-  const starId = btn.getAttribute("data-star-verse");
-  if (starId) {
-    const v = state.data.verses.find(x => x.id === starId);
-    if (!v) return;
-
-    v.starred = !v.starred;
-    v.updatedAt = nowISO();
-    save();
-
-    showToast(v.starred ? "Starred" : "Unstarred");
-    renderTopicOverview(topicId);
-    return;
-  }
-
-  const delId = btn.getAttribute("data-del-verse");
-  if (!delId) return;
-
-  const v = state.data.verses.find(x => x.id === delId);
-  if (!v) return;
-
-  state.data.verses = state.data.verses.filter(x => x.id !== delId);
-  save();
-  renderHome();
-
-  state.undo = {
-    label: "Undo delete verse",
-    expiresAt: Date.now() + 8000,
-    restoreFn: () => {
-      state.data.verses.push(v);
-      save();
-      renderTopicOverview(topicId);
-      renderHome();
-      showToast("Restored.");
-    }
-  };
-
-  renderTopicOverview(topicId);
-  showToast("Verse deleted.", [{
-    label: "Undo",
-    onClick: () => {
-      if (state.undo && Date.now() <= state.undo.expiresAt) state.undo.restoreFn();
-      state.undo = null;
-    }
-  }]);
-});
-
-        // Add verse
-        el.querySelector("#btnAddVerse").addEventListener("click", async () => {
-          const ref = (el.querySelector("#vRef").value || "").trim();
-          if (!ref) { showToast("Verse reference required."); return; }
-
-          const note = (el.querySelector("#vNote").value || "").trim();
-          const tagsRaw = (el.querySelector("#vTags").value || "");
-          const tagsArr = tagsRaw.split(",").map(t => t.trim()).filter(Boolean);
-
-          const v = {
-            id: uid(),
-            topicId,
-            reference: ref,
-            note,
-            tags: tagsArr,
-            starred: false,
-            text: "Fetching verse text...",
-            translation: "",
-            createdAt: nowISO(),
-            updatedAt: nowISO()
-          };
-
-          state.data.verses.push(v);
-          topic.updatedAt = nowISO();
-          save();
-          renderHome();
-          renderTopicOverview(topicId);
-
-          try {
-            const got = await fetchVerseText(ref);
-
-            if (got && got.text) {
-              v.text = got.text;
-              v.translation = got.translation || "WEB";
-            } else {
-              v.text = "Verse added, but verse text was empty from the API.";
-              v.translation = "";
-            }
-
-            v.updatedAt = nowISO();
-            save();
-            renderTopicOverview(topicId);
-            showToast("Verse text added.");
-          } catch (e) {
-            v.text = "Verse added, but could not fetch verse text. (Check internet or API blocking on this site.)";
-            v.translation = "";
-            v.updatedAt = nowISO();
-            save();
-            renderTopicOverview(topicId);
-            showToast("Could not fetch verse text.");
-          }
-        });
-
-        // Add objection
-        el.querySelector("#btnAddObj").addEventListener("click", () => {
-          const ref = (el.querySelector("#oRef").value || "").trim();
-          if (!ref) { showToast("Objection verse required."); return; }
-          const note = (el.querySelector("#oNote").value || "").trim();
-          const response = (el.querySelector("#oResp").value || "").trim();
-
-          const o = { id: uid(), topicId, reference: ref, note, response, createdAt: nowISO(), updatedAt: nowISO() };
-          state.data.objections.push(o);
-          topic.updatedAt = nowISO();
-          save();
-          renderHome();
-          showToast("Objection added.");
-          renderTopicOverview(topicId);
-        });
-
-        // Objections: copy + delete (delete button is inside edit details)
-        el.querySelector("#objList").addEventListener("click", async (ev) => {
-          const copyBtn = ev.target.closest("button[data-copy-obj]");
-          if (copyBtn) {
-            const copyId = copyBtn.getAttribute("data-copy-obj");
-            const o = state.data.objections.find(x => x.id === copyId);
-            if (!o) return;
-
-            const topicLocal = getTopic(o.topicId);
-            const lines = [];
-            lines.push(o.reference || "");
-
-            if (o.note) {
-              lines.push("");
-              lines.push("Note:");
-              lines.push(String(o.note).trim());
-            }
-
-            if (o.response) {
-              lines.push("");
-              lines.push("Response:");
-              lines.push(String(o.response).trim());
-            }
-
-            if (topicLocal && topicLocal.title) {
-              lines.push("");
-              lines.push("Topic: " + topicLocal.title);
-            }
-
-            await copyText(lines.join("\n"));
-            return;
-          }
-const saveObjBtn = ev.target.closest("button[data-save-obj]");
-if (saveObjBtn) {
-  const id = saveObjBtn.getAttribute("data-save-obj");
-  const o = state.data.objections.find(x => x.id === id);
-  if (!o) return;
-
-  const refBox = el.querySelector(`[data-edit-oref="${id}"]`);
-  const noteBox = el.querySelector(`[data-edit-onote="${id}"]`);
-  const respBox = el.querySelector(`[data-edit-oresp="${id}"]`);
-  if (!refBox || !noteBox || !respBox) return;
-
-  o.reference = (refBox.value || "").trim();
-  o.note = (noteBox.value || "").trim();
-  o.response = (respBox.value || "").trim();
-  o.updatedAt = nowISO();
-  save();
-
-  showToast("Objection saved");
-  renderTopicOverview(topicId);
-  return;
-}
-          const delBtn = ev.target.closest("button[data-del-obj]");
-          if (!delBtn) return;
-
-          const id = delBtn.getAttribute("data-del-obj");
-          const o = state.data.objections.find(x => x.id === id);
-          if (!o) return;
-
-          state.data.objections = state.data.objections.filter(x => x.id !== id);
-          save();
-          renderHome();
-
-          state.undo = {
-            label: "Undo delete objection",
-            expiresAt: Date.now() + 8000,
-            restoreFn: () => {
-              state.data.objections.push(o);
-              save();
-              renderTopicOverview(topicId);
-              renderHome();
-              showToast("Restored.");
-            }
-          };
-
-          renderTopicOverview(topicId);
-          showToast("Objection deleted.", [{
-            label: "Undo",
-            onClick: () => {
-              if (state.undo && Date.now() <= state.undo.expiresAt) state.undo.restoreFn();
-              state.undo = null;
-            }
-          }]);
-        });
-      }
-
-      function highlightSnippet(text, q) {
-        if (!q) return esc(text);
-        const safe = String(text ?? "");
-        const idx = safe.toLowerCase().indexOf(q.toLowerCase());
-        if (idx < 0) return esc(safe);
-        const pre = safe.slice(0, idx);
-        const mid = safe.slice(idx, idx + q.length);
-        const post = safe.slice(idx + q.length);
-        return `${esc(pre)}<span class="searchHit">${esc(mid)}</span>${esc(post)}`;
-      }
-
-      function renderSearch() {
-        const el = document.getElementById("viewSearch");
-
-        el.innerHTML = `
-          <div class="stickyBar">
-            <div>
-              <div class="muted">Find responses fast</div>
-              <div class="titleBig">Search</div>
-            </div>
-            <div class="actions">
-              <button id="btnSearchToTopics">Topics</button>
-            </div>
-          </div>
-
-          <div class="divider"></div>
-
-          <div>
-            <div class="label">Search (responses)</div>
-            <input id="searchBox" placeholder='Try: "John 1:1" or "qualitative" or "only true God"' />
-            <div class="muted small" style="margin-top:6px;">
-              Searches objection verse, note, and response text across all topics.
-            </div>
-          </div>
-
-          <div class="divider"></div>
-
-          <div class="list" id="results"></div>
-        `;
-
-        el.querySelector("#btnSearchToTopics").addEventListener("click", () => {
-          renderTopics();
-          show("viewTopics");
-        });
-
-        const input = el.querySelector("#searchBox");
-        const results = el.querySelector("#results");
-
-        function run() {
-          const q = (input.value || "").trim();
-          if (!q) {
-            results.innerHTML = `<div class="muted">Type something to search.</div>`;
-            return;
-          }
-
-          const ql = q.toLowerCase();
-          const hits = [];
-
-          // Search objections
-          for (const o of state.data.objections) {
-            const topic = getTopic(o.topicId);
-            if (!topic) continue;
-
-            const hay = [o.reference || "", o.note || "", o.response || ""].join("\n").toLowerCase();
-            if (hay.includes(ql)) {
-              const snippetBase = (o.response || o.note || "").trim() || "(no response text)";
-              const snippet = snippetBase.length > 240 ? snippetBase.slice(0, 240) + "..." : snippetBase;
-
-              hits.push({
-                kind: "objection",
-                topicId: o.topicId,
-                topicTitle: topic.title || "(untitled)",
-                itemId: o.id,
-                ref: o.reference || "",
-                note: o.note || "",
-                snippet: snippet,
-                updatedAt: o.updatedAt || ""
-              });
-            }
-          }
-
-          // Search verses
-          for (const v of state.data.verses) {
-            const topic = getTopic(v.topicId);
-            if (!topic) continue;
-
-            const hay = [v.reference || "", (v.tags || []).join(", "), v.note || ""].join("\n").toLowerCase();
-            if (hay.includes(ql)) {
-              const snippetBase = (v.note || "").trim() || "(no notes)";
-              const snippet = snippetBase.length > 240 ? snippetBase.slice(0, 240) + "..." : snippetBase;
-
-              hits.push({
-                kind: "verse",
-                topicId: v.topicId,
-                topicTitle: topic.title || "(untitled)",
-                itemId: v.id,
-                ref: v.reference || "",
-                note: (v.tags || []).join(", "),
-                snippet: snippet,
-                updatedAt: v.updatedAt || ""
-              });
-            }
-          }
-
-          hits.sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
-
-          if (hits.length === 0) {
-            results.innerHTML = `<div class="muted">No matches.</div>`;
-            return;
-          }
-
-          results.innerHTML = hits.map(h => `
-            <div class="item">
-              <div class="muted small">${esc(h.topicTitle)}</div>
-              <div class="k">${esc(h.ref)} ${h.kind === "verse" ? "<span class='muted small'>(verse)</span>" : "<span class='muted small'>(objection)</span>"}</div>
-              ${h.note ? `<div class="muted">${highlightSnippet(h.note, q)}</div>` : ``}
-              <div style="margin-top:8px; white-space:pre-wrap;">${highlightSnippet(h.snippet, q)}</div>
-              <div class="actions" style="margin-top:10px;">
-                <button data-jump-topic="${esc(h.topicId)}" data-jump-kind="${esc(h.kind)}" data-jump-id="${esc(h.itemId)}">Open</button>
-              </div>
-            </div>
-          `).join("");
-
-          results.querySelectorAll("button[data-jump-topic]").forEach(btn => {
-            btn.onclick = () => {
-              const tid = btn.getAttribute("data-jump-topic");
-              const kind = btn.getAttribute("data-jump-kind");
-              const id = btn.getAttribute("data-jump-id");
-
-              if (kind === "objection") openTopic(tid, id, null);
-              if (kind === "verse") openTopic(tid, null, id);
-            };
-          });
-        }
-
-        input.addEventListener("input", run);
-        setTimeout(() => { input.focus(); }, 50);
-        run();
-      }
-
-      function renderBackup() {
-        const el = document.getElementById("viewBackup");
-        const exportJson = JSON.stringify(state.data, null, 2);
-
-        el.innerHTML = `
-          <div class="stickyBar">
-            <div>
-              <div class="muted">Safety</div>
-              <div class="titleBig">Backup</div>
-            </div>
-            <div class="actions">
-              <button id="btnBackupToTopics">Topics</button>
-            </div>
-          </div>
-
-          <div class="divider"></div>
-
-          <div class="card">
-            <div class="k">Export</div>
-            <div class="muted small">Copy this into Notes.</div>
-            <textarea id="exportBox" readonly>${esc(exportJson)}</textarea>
-            <div class="actions">
-              <button id="btnSelectExport">Select All</button>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="k">Import</div>
-            <div class="muted small">Paste a backup JSON here to restore.</div>
-            <textarea id="importBox" placeholder="Paste backup JSON..."></textarea>
-            <div class="actions">
-              <button class="primary" id="btnImport">Import</button>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="k">Reset</div>
-            <div class="muted small">Type RESET to clear everything on this device.</div>
-            <div class="row two">
-              <input id="resetBox" placeholder="Type RESET" />
-              <button class="danger" id="btnReset">Reset</button>
-            </div>
-          </div>
-        `;
-
-        el.querySelector("#btnBackupToTopics").addEventListener("click", () => {
-          renderTopics();
-          show("viewTopics");
-        });
-
-        el.querySelector("#btnSelectExport").addEventListener("click", () => {
-          const box = el.querySelector("#exportBox");
-          box.focus();
-          box.select();
-          showToast("Selected. Tap Copy.");
-        });
-
-        el.querySelector("#btnImport").addEventListener("click", () => {
-          const raw = (el.querySelector("#importBox").value || "").trim();
-          if (!raw) { showToast("Paste a backup first."); return; }
-          const parsed = parseJSON(raw);
-          if (!parsed || !Array.isArray(parsed.topics) || !Array.isArray(parsed.verses) || !Array.isArray(parsed.objections)) {
-            showToast("Invalid backup format.");
-            return;
-          }
-          state.data = parsed;
-          save();
-          state.currentTopicId = null;
-          state.currentFocusObjectionId = null;
-          state.verseTagFilter = "ALL";
-          renderHome();
-          renderTopics();
-          showToast("Imported.");
-          show("viewTopics");
-        });
-
-        el.querySelector("#btnReset").addEventListener("click", () => {
-          const val = (el.querySelector("#resetBox").value || "").trim();
-          if (val !== "RESET") {
-            showToast("Type RESET to confirm.");
-            return;
-          }
-          state.data = defaultData();
-          save();
-          state.currentTopicId = null;
-          state.currentFocusObjectionId = null;
-          state.verseTagFilter = "ALL";
-          renderHome();
-          renderTopics();
-          showToast("Reset complete.");
-          show("viewHome");
-        });
-      }
-
-      function wireNav() {
-        document.getElementById("navHome").addEventListener("click", () => { renderHome(); show("viewHome"); });
-        document.getElementById("navTopics").addEventListener("click", () => { renderTopics(); show("viewTopics"); });
-        document.getElementById("navSearch").addEventListener("click", () => { renderSearch(); show("viewSearch"); });
-        document.getElementById("navBackup").addEventListener("click", () => { renderBackup(); show("viewBackup"); });
-      }
-
-      function init() {
-        state.data = load();
-        wireNav();
-
-        // Your original behavior: start on Search
-        renderSearch();
-        show("viewSearch");
-
-        setTimeout(() => {
-          const box = document.getElementById("searchBox");
-          if (box) box.focus();
-        }, 80);
-
-        // Keep Home counts accurate
-        renderHome();
-      }
-
-      init();
-    })();
-  </script>
+document.addEventListener('click',handleClick);
+document.addEventListener('submit',e=>{if(e.target.id==='topicForm'){e.preventDefault();saveTopicForm()}if(e.target.id==='entryForm'){e.preventDefault();saveEntryForm()}if(e.target.id==='bibleForm'){e.preventDefault();readBible(val('bibleRef'))}});
+document.addEventListener('input',e=>{const x=e.target;if(x.id==='searchBox'){searchQ=x.value;displayResults()}if(x.id==='topicFilter'){const q=x.value;const list=data.topics.filter(t=>(categoryFilter==='ALL'||t.category===categoryFilter)&&matches(q,[t.title,t.claim,t.category])).sort((a,b)=>a.title.localeCompare(b.title));document.getElementById('topicResults').innerHTML=list.map(topicCard).join('')||emptyMessage('No matching topics.')}if(x.id==='bibleRef')readerRef=x.value});
+document.addEventListener('change',async e=>{const x=e.target;if(x.id==='themeChoice'){prefs.theme=x.value;savePrefs();applyTheme()}if(x.id==='sizeChoice'){prefs.size=Number(x.value);savePrefs();applyTheme()}if(x.id==='startPage'){prefs.start=x.value;savePrefs();toast('Start page updated.')}if(x.id==='bookChoice'){document.getElementById('chapterChoice').innerHTML=Array.from({length:chapters[Number(x.value)]},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join('')}if(x.id==='backupFile'&&x.files&&x.files[0]){try{const file=x.files[0];const txt=typeof file.text==='function'?await file.text():await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsText(file)});const box=document.getElementById('importText');if(box){box.value=txt;modalDirty=true}}catch(_){toast('Could not read this file. Paste the JSON instead.')}}});
+document.getElementById('themeBtn').addEventListener('click',()=>{prefs.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';savePrefs();applyTheme()});
+document.getElementById('fontBtn').addEventListener('click',()=>{const sizes=[16,18,20,23];prefs.size=sizes[(sizes.indexOf(Number(prefs.size))+1)%sizes.length];savePrefs();applyTheme();toast('Text size '+prefs.size)});
+modalBg.addEventListener('click',e=>{if(e.target===modalBg)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modalBg.classList.contains('open'))closeModal();if(e.key==='Tab'&&modalBg.classList.contains('open')){const nodes=[...modal.querySelectorAll('button:not(:disabled),input:not(:disabled),textarea:not(:disabled),select:not(:disabled)')];const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+applyTheme();go(corrupt?'more':(['home','topics','search','bible'].includes(prefs.start)?prefs.start:'search'));
+})();
+</script>
 </body>
 </html>
