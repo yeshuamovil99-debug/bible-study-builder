@@ -1,0 +1,26 @@
+/* Navigation: explicit contrast, a stable location bar, and comfortably sized targets. */
+#v42Location .v42-back{background:#245843;color:#fff;border:1px solid #245843;font-weight:750;min-height:48px;min-width:88px;font-size:.94rem}
+:root[data-theme=dark] #v42Location .v42-back{background:#a4d4b5;color:#12291c;border-color:#a4d4b5}
+#v42Location .v42-back:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#v42Location .v42-location-copy strong{font-size:.94rem;line-height:1.3}
+#v42Location .v42-location-copy small{font-size:.74rem;line-height:1.3}
+.v61-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+button.v61-tile{width:100%;display:grid;grid-template-columns:76px minmax(0,1fr) 16px;gap:12px;align-items:center;text-align:left;padding:8px;border-radius:14px;white-space:normal;min-height:92px}
+.v61-thumb{display:block;width:76px;height:76px;aspect-ratio:1;border-radius:9px}
+.v61-tile-text{display:grid;gap:5px;min-width:0;overflow-wrap:anywhere}
+.v61-tile-text strong{font-size:1rem;line-height:1.25;color:var(--ink)}
+.v61-tile-text small{font-size:.79rem;font-weight:450;line-height:1.35;color:var(--muted)}
+.v61-arrow{color:var(--accent);font-size:1.6rem;font-weight:600}
+.v61-mode{display:grid;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;margin-block:12px}
+.v61-mode-label{font-weight:650;font-size:.82rem;color:var(--muted)}
+.v61-mode-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.v61-mode-options button{font-size:.83rem;line-height:1.2;min-width:0;min-height:46px;padding:8px 5px;white-space:normal;overflow-wrap:anywhere}
+.v61-mode-options button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.v61-steps summary{cursor:pointer;line-height:1.4}
+.v61-steps summary span{display:block;font-size:.8em}
+.v61-steps[open] summary{margin-bottom:12px}
+.v61-simple{margin-block:10px}
+@media(min-width:650px){.v61-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:355px){button.v61-tile{grid-template-columns:56px minmax(0,1fr) 12px;gap:8px}.v61-thumb{width:56px;height:56px}.v61-mode-options button{font-size:.76rem}}
+.v61-category-list summary{font-weight:700;line-height:1.4;padding-block:4px;cursor:pointer}
+.v61-category-list[open] summary{margin-bottom:12px}
