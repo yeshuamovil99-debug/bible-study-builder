@@ -1,11 +1,11 @@
 'use strict';
-const CACHE_NAME='bible-study-app-shell-v6';
+const CACHE_NAME='bible-study-app-shell-v601';
 const ROOT=new URL('./',self.location.href);
 const SHELL=new URL('index.html',ROOT).href;
-const required=['app-core-v6.js','study-v6-data.js','study-v6.css','life-studies-v51.js','life-art-v51.css','life-art-v51.jpg','edition-art-v5.css','manifest.webmanifest','app-192.png','app-512.png'].map(x=>new URL(x,ROOT).href);
+const required=['app-core-v601.js','word-study-v601.js','word-study-v601.css','study-v6-data.js','study-v6.css','life-studies-v51.js','life-art-v51.css','life-art-v51.jpg','edition-art-v5.css','manifest.webmanifest','app-192.png','app-512.png'].map(x=>new URL(x,ROOT).href);
 const optional=['Icon-180.PNG','yahweh-hebrew.png'].map(x=>new URL(x,ROOT).href);
 async function network(request,ms=7000){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms);try{return await fetch(request,{cache:'no-store',signal:ctl.signal})}finally{clearTimeout(t)}}
-async function isRelease(response){return (await response.clone().text()).includes('name="bible-study-version" content="6.0.0"')}
+async function isRelease(response){return (await response.clone().text()).includes('name="bible-study-version" content="6.0.1"')}
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(CACHE_NAME),r=await network(SHELL);
  if(!r.ok||!(await isRelease(r)))throw new Error('Expected app release is not available yet');

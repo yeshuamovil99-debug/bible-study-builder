@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#f6f5f0">
 <link rel="apple-touch-icon" href="Icon-180.PNG">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="bible-study-version" content="6.0.0">
+<meta name="bible-study-version" content="6.0.1">
 <title>Bible Study Builder</title>
 <style>
 :root{color-scheme:light;--bg:#f6f5f0;--surface:#fffefa;--soft:#eceee7;--ink:#182720;--muted:#59675e;--line:#dce1d8;--accent:#245c49;--on:#fff;--gold:#986b24;--danger:#a72c35;--shadow:0 8px 24px #20362609;--radius:16px;--base:16px}
@@ -205,6 +205,7 @@ button,a.action-link{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 <link rel="stylesheet" href="edition-art-v5.css">
 <link rel="stylesheet" href="life-art-v51.css">
 <link rel="stylesheet" href="study-v6.css">
+<link rel="stylesheet" href="word-study-v601.css">
 </head>
 <body>
 <header><div class="header-inner"><div class="brand"><span class="mark" aria-hidden="true">✦</span><span>Bible Study</span></div><div class="header-tools"><button data-nav="search" aria-label="Search the library">Search</button><button id="fontBtn" aria-label="Change reading text size">Aa</button><button id="themeBtn" class="theme" aria-label="Toggle light and dark mode">☾</button></div></div></header>
@@ -222,7 +223,9 @@ button,a.action-link{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 <div id="modalBg" class="modal-bg"><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div></div>
 <script src="life-studies-v51.js"></script>
 <script src="study-v6-data.js"></script>
-<script src="app-core-v6.js"></script>
+<dialog id="wordDialog" class="word-dialog" aria-labelledby="wordDialogTitle"></dialog>
+<script src="word-study-v601.js"></script>
+<script src="app-core-v601.js"></script>
 <script>
 if (!window.BSB6 || !document.querySelector("#app h1") || document.querySelector("#app").textContent.includes("Loading your study library…")) {
   var message=document.createElement("p"); message.textContent="If the library is still loading, connect to the internet and reload. Your saved studies have not been reset."; document.getElementById("app").appendChild(message);
