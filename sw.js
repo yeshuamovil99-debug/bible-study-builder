@@ -4,7 +4,7 @@ const CACHE_NAME='bible-study-app-shell-v3';
 const ROOT=new URL('./',self.location.href);
 const SHELL=new URL('index.html',ROOT).href;
 async function network(request,ms=7000){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms);try{return await fetch(request,{cache:'no-store',signal:ctl.signal})}finally{clearTimeout(t)}}
-const extras=['manifest.webmanifest','app-192.png','app-512.png','Icon-180.PNG'].map(x=>new URL(x,ROOT).href);
+const extras=['manifest.webmanifest','app-192.png','app-512.png','Icon-180.PNG','edition-art-v5.css'].map(x=>new URL(x,ROOT).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(CACHE_NAME);
  const r=await fetch(SHELL,{cache:'reload'});
