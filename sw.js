@@ -1,16 +1,17 @@
 'use strict';
 // Network first for the application shell, keeping the last successful release offline.
-const CACHE_NAME='bible-study-app-shell-v3';
+const CACHE_NAME='bible-study-app-shell-v51';
 const ROOT=new URL('./',self.location.href);
 const SHELL=new URL('index.html',ROOT).href;
 async function network(request,ms=7000){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms);try{return await fetch(request,{cache:'no-store',signal:ctl.signal})}finally{clearTimeout(t)}}
-const extras=['manifest.webmanifest','app-192.png','app-512.png','Icon-180.PNG','edition-art-v5.css'].map(x=>new URL(x,ROOT).href);
+const extras=['manifest.webmanifest','app-192.png','app-512.png','Icon-180.PNG','edition-art-v5.css','life-studies-v51.js','life-art-v51.css','life-art-v51.jpg'].map(x=>new URL(x,ROOT).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(CACHE_NAME);
  const r=await fetch(SHELL,{cache:'reload'});
  if(!r.ok)throw new Error('App shell unavailable');
+ await Promise.all(extras.filter(url=>url.includes('life-')).map(async url=>{const response=await fetch(url,{cache:'reload'});if(!response.ok)throw new Error('Study content unavailable');await c.put(url,response)}));
  await c.put(SHELL,r);
- await Promise.allSettled(extras.map(async url=>{const response=await fetch(url,{cache:'reload'});if(response.ok)await c.put(url,response)}));
+ await Promise.allSettled(extras.filter(url=>!url.includes('life-')).map(async url=>{const response=await fetch(url,{cache:'reload'});if(response.ok)await c.put(url,response)}));
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));

@@ -1,0 +1,13 @@
+/* Philadelphia edition · Real questions, real life */
+.v51-photo{display:block;width:100%;aspect-ratio:2/1;background-image:url('life-art-v51.jpg');background-size:200% 300%;background-repeat:no-repeat;background-color:#28533f}
+.v51-comfort{background-position:0 0}.v51-discipleship{background-position:100% 0}.v51-relationships{background-position:0 50%}.v51-questions{background-position:100% 50%}.v51-spiritual{background-position:0 100%}.v51-beliefs{background-position:100% 100%}
+button.v51-promo{width:100%;display:grid;grid-template-columns:minmax(0,1fr);padding:0;overflow:hidden;text-align:left;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);gap:0}
+.v51-promo .v51-photo{aspect-ratio:2/1}.v51-promo-copy{display:grid;gap:6px;padding:17px;min-width:0}.v51-promo-copy small{color:var(--gold);font-weight:750}.v51-promo-copy strong{font-family:Georgia,serif;font-size:1.5rem;line-height:1.15;letter-spacing:-.025em}.v51-promo-copy>span{font-size:.9rem;font-weight:450;color:var(--muted)}.v51-promo-copy b{color:var(--accent);font-size:.94rem;margin-top:3px}
+.v51-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.v51-grid button.v51-category-card{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;overflow:hidden;padding:0;gap:0;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);min-width:0;box-shadow:var(--shadow)}
+.v51-card-copy{display:flex;flex-direction:column;flex:1;gap:7px;padding:13px;overflow-wrap:anywhere}.v51-card-copy strong{font-size:1.05rem;line-height:1.24}.v51-card-copy>span{font-size:.84rem;color:var(--muted);font-weight:450;line-height:1.42}.v51-card-copy small{margin-top:auto;color:var(--accent);font-weight:650}
+.v51-category-hero{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface);display:grid;gap:0}.v51-category-hero>div{padding:18px;display:grid;gap:8px}.v51-category-hero .v51-photo{aspect-ratio:2/1}.v51-answer{border-left:4px solid var(--gold);background:var(--soft)}
+#v51Search{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}#v51Search input{width:100%;min-width:0}
+@media(min-width:640px){button.v51-promo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}.v51-promo .v51-photo{height:100%;min-height:180px;aspect-ratio:2/1;background-size:200% 300%}.v51-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.v51-category-hero .v51-photo{max-height:320px}}
+@media(max-width:350px){.v51-grid{grid-template-columns:minmax(0,1fr)}}
+:root[style*="23px"] .v51-grid{grid-template-columns:minmax(0,1fr)}
+@media print{.v51-photo{display:none!important}}
